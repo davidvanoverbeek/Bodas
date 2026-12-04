@@ -1,0 +1,155 @@
+import { prisma } from "../config/database.js";
+import { createInvitationToken } from "../utils/invitation-token.js";
+
+import {
+    invitationIdSchema,
+    type CreateInvitationInput,
+    type UpdateInvitationInput
+} from "../schemas/invitation.schema.js";
+
+const invitationAdminSelect = {
+    id: true,
+    weddingId: true,
+    displayName: true,
+    maxAttendees: true,
+    isActive: true,
+    createdAt: true,
+    updatedAt: true,
+    rsvp: {
+        select: {
+            status: true,
+            submittedAt: true,
+            _count: {
+                select: {
+                    attendees: true
+                }
+            }
+        }
+    }
+} as const;
+
+export async function createInvitation(
+    weddingId: string,
+    data: CreateInvitationInput
+) {
+    const { token, tokenHash } = createInvitationToken();
+
+    const invitation = await prisma.invitation.create({
+        data: {
+            weddingId,
+            displayName: data.displayName,
+            maxAttendees: data.maxAttendees,
+            tokenHash
+        },
+        select: invitationAdminSelect
+    });
+
+    return {
+        invitation,
+        token
+    };
+}
+
+export async function getInvitations(weddingId: string) {
+    return prisma.invitation.findMany({
+        where: {
+            weddingId
+        },
+        select: invitationAdminSelect,
+        orderBy: {
+            createdAt: "desc"
+        }
+    });
+}
+
+export async function getInvitationById(
+    weddingId: string,
+    invitationId: string
+) {
+    return prisma.invitation.findFirst({
+        where: {
+            id: invitationId,
+            weddingId
+        },
+        select: invitationAdminSelect
+    });
+}
+
+export async function updateInvitation(
+    weddingId: string,
+    invitationId: string,
+    data: UpdateInvitationInput
+) {
+    const currentInvitation = await prisma.invitation.findFirst({
+        where: {
+            id: invitationId,
+            weddingId
+        },
+    select: {
+        rsvp: {
+            select: {
+                status: true,
+                _count: {
+                    select: {
+                        attendees: true
+                    }
+                }
+            }
+        }
+    }
+    });
+
+    if (!currentInvitation) {
+        return null;
+    }
+
+    if (data.maxAttendees !== undefined) {
+        const confirmedAttendees =
+            currentInvitation.rsvp?.status === "ACCEPTED"
+                ? currentInvitation.rsvp._count.attendees
+                : 0;
+    
+        if (data.maxAttendees < confirmedAttendees) {
+            throw new Error(
+                `No puedes establecer menos de ${confirmedAttendees} plazas: ya hay asistentes confirmados.`
+            );
+        }
+    }
+
+
+    const result = await prisma.invitation.updateMany({
+        where: {
+            id: invitationId,
+            weddingId
+        },
+        data
+    });
+
+    if (result.count === 0) {
+        return null;
+    }
+
+    return getInvitationById(weddingId, invitationId);
+}
+
+export async function deactivateInvitation(
+    weddingId: string,
+    invitationId: string
+) {
+    const result = await prisma.invitation.updateMany({
+        where: {
+            id: invitationId,
+            weddingId
+        },
+        data: {
+            isActive: false
+        }
+    });
+
+    if (result.count === 0) {
+        return null;
+    }
+
+    return getInvitationById(weddingId, invitationId);
+}
+

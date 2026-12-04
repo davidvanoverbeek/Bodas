@@ -1,0 +1,3 @@
+on
+node_modules/
+.env.local

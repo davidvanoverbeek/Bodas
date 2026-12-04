@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ======================================
+// ENUMS
+// ======================================
+
+enum RSVPStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+// ======================================
+// WEDDING
+// ======================================
+
+model Wedding {
+  id          String    @id @default(uuid()) @db.Uuid
+
+  slug        String    @unique
+
+  coupleNames String
+
+  weddingDate DateTime?
+
+  venueName   String?
+
+  venueAddress String?
+
+  createdAt   DateTime  @default(now())
+
+  updatedAt   DateTime  @updatedAt
+
+  admins      Admin[]
+
+  invitations Invitation[]
+}
+
+// ======================================
+// ADMIN
+// ======================================
+
+model Admin {
+  id           String   @id @default(uuid()) @db.Uuid
+
+  weddingId    String   @db.Uuid
+
+  email        String
+
+  passwordHash String
+
+  createdAt    DateTime @default(now())
+
+  updatedAt    DateTime @updatedAt
+
+  wedding      Wedding  @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+
+  @@unique([weddingId, email])
+}
+
+// ======================================
+// INVITATION
+// ======================================
+
+model Invitation {
+  id           String   @id @default(uuid()) @db.Uuid
+
+  weddingId    String   @db.Uuid
+
+  displayName  String
+
+  maxAttendees Int      @default(1)
+
+  tokenHash    String   @unique
+
+  isActive     Boolean  @default(true)
+
+  createdAt    DateTime @default(now())
+
+  updatedAt    DateTime @updatedAt
+
+  wedding      Wedding  @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+
+  rsvp         RSVP?
+
+  @@index([weddingId])
+}
+
+// ======================================
+// RSVP
+// ======================================
+
+model RSVP {
+  id           String     @id @default(uuid()) @db.Uuid
+
+  invitationId String     @unique @db.Uuid
+
+  status       RSVPStatus @default(PENDING)
+
+  message      String?
+
+  submittedAt  DateTime?
+
+  createdAt    DateTime   @default(now())
+
+  updatedAt    DateTime   @updatedAt
+
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  attendees    Attendee[]
+}
+
+// ======================================
+// ATTENDEE
+// ======================================
+
+model Attendee {
+  id                   String   @id @default(uuid()) @db.Uuid
+
+  rsvpId               String   @db.Uuid
+
+  firstName            String
+
+  lastName             String
+
+  dietaryRequirements  String?
+
+  isChild              Boolean  @default(false)
+
+  createdAt            DateTime @default(now())
+
+  rsvp                 RSVP     @relation(fields: [rsvpId], references: [id], onDelete: Cascade)
+
+  @@index([rsvpId])
+}
