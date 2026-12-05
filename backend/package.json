@@ -5,12 +5,14 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "npm run db:generate && tsc",
     "start": "node dist/server.js",
     "db:generate": "prisma generate --config prisma/prisma.config.ts",
     "db:migrate": "prisma migrate dev --config prisma/prisma.config.ts",
+    "db:deploy": "prisma migrate deploy --config prisma/prisma.config.ts",
     "db:studio": "prisma studio --config prisma/prisma.config.ts",
-    "db:bootstrap": "tsx prisma/bootstrap-admin.ts"
+    "db:bootstrap": "tsx prisma/bootstrap-admin.ts",
+    "db:cleanup:dietary": "tsx prisma/cleanup-dietary-data.ts"
   },
   "keywords": [],
   "author": "David Antonio van Overbeek Crusells (https://davidvanoverbeek.netlify.app/)",
@@ -24,6 +26,7 @@
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.5",
     "helmet": "^8.3.0",

@@ -1,10 +1,9 @@
 import { prisma } from "../config/database.js";
 import { createInvitationToken } from "../utils/invitation-token.js";
 
-import {
-    invitationIdSchema,
-    type CreateInvitationInput,
-    type UpdateInvitationInput
+import type {
+    CreateInvitationInput,
+    UpdateInvitationInput
 } from "../schemas/invitation.schema.js";
 
 const invitationAdminSelect = {
@@ -27,6 +26,12 @@ const invitationAdminSelect = {
         }
     }
 } as const;
+export class InvitationCapacityError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = "InvitationCapacityError";
+    }
+}
 
 export async function createInvitation(
     weddingId: string,
@@ -110,7 +115,7 @@ export async function updateInvitation(
                 : 0;
     
         if (data.maxAttendees < confirmedAttendees) {
-            throw new Error(
+            throw new InvitationCapacityError(
                 `No puedes establecer menos de ${confirmedAttendees} plazas: ya hay asistentes confirmados.`
             );
         }

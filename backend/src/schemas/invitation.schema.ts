@@ -8,32 +8,37 @@ const displayNameSchema = z
 
 const maxAttendeesSchema = z
     .number()
-    .int("El numero de plazas debe ser un entero")
+    .int("El número de plazas debe ser un entero")
     .min(1, "Debe haber al menos una plaza")
-    .max(2147483647, "El numero de plazas es demasiado elevado");
+    .max(2147483647, "El número de plazas es demasiado elevado");
 
-export const createInviationSchema = z.object({
+export const createInvitationSchema = z.object({
     displayName: displayNameSchema,
     maxAttendees: maxAttendeesSchema.default(1)
 }).strict();
 
 export const updateInvitationSchema = z.object({
-    displayName: displayNameSchema,
-    maxAttendees: maxAttendeesSchema,
+    displayName: displayNameSchema.optional(),
+    maxAttendees: maxAttendeesSchema.optional(),
     isActive: z.boolean().optional()
 }).strict().refine(
-    (data) => Object.keys(data).length > 0,
+    (data) =>
+        data.displayName !== undefined ||
+        data.maxAttendees !== undefined ||
+        data.isActive !== undefined,
     {
-        message: "Debed proporcionar al menos un campo para modificar"
+        message: "Debes proporcionar al menos un campo para modificar"
     }
 );
 
 export const invitationIdSchema = z.object({
-    id: z.string().uuid("El identificador de la invitacion no es válido")
+    id: z.string().uuid(
+        "El identificador de la invitación no es válido"
+    )
 });
 
 export type CreateInvitationInput = z.infer<
-    typeof updateInvitationSchema
+    typeof createInvitationSchema
 >;
 
 export type UpdateInvitationInput = z.infer<

@@ -6,33 +6,35 @@ import type {
 
 import jwt, { type JwtPayload } from "jsonwebtoken";
 
+import { prisma } from "../config/database.js";
+
 import {
     getJwtSecret,
     JWT_AUDIENCE,
-    JWT_ISSUER,
+    JWT_ISSUER
 } from "../config/jwt.js";
 
-export function authenticateAdmin(
+export async function authenticateAdmin(
     req: Request,
     res: Response,
     next: NextFunction
-): void {
+): Promise<void> {
+
     const authorization = req.headers.authorization;
+
     const match = authorization?.match(/^Bearer\s+(\S+)$/i);
 
     if (!match) {
         res.status(401).json({
             success: false,
-            message: "debes iniciar sesión para acceder a este recurso."
+            message: "Debes iniciar sesión para acceder a este recurso."
         });
         return;
     }
 
-    const token = match[1];
-
     try {
         const decoded = jwt.verify(
-            token,
+            match[1],
             getJwtSecret(),
             {
                 algorithms: ["HS256"],
@@ -44,7 +46,7 @@ export function authenticateAdmin(
         if (typeof decoded === "string") {
             res.status(401).json({
                 success: false,
-                message: "Token no valido."
+                message: "Token no válido."
             });
             return;
         }
@@ -64,13 +66,33 @@ export function authenticateAdmin(
             return;
         }
 
+        const admin = await prisma.admin.findFirst({
+            where: {
+                id: payload.sub,
+                weddingId: payload.weddingId
+            },
+            select: {
+                id: true
+            }
+        });
+
+        if (!admin) {
+            res.status(401).json({
+                success: false,
+                message: "Tu sesión ya no es válida."
+            });
+            return;
+        }
+
         req.auth = {
-            adminId: payload.sub,
-            weddinId: payload.weddingId
+            adminId: admin.id,
+            weddingId: payload.weddingId
         };
 
         next();
+
     } catch (error) {
+
         if (
             error instanceof jwt.TokenExpiredError ||
             error instanceof jwt.JsonWebTokenError
@@ -79,7 +101,7 @@ export function authenticateAdmin(
                 success: false,
                 message: error instanceof jwt.TokenExpiredError
                     ? "Tu sesión ha caducado. Inicia sesión de nuevo."
-                    : "El token no es válido"
+                    : "El token no es válido."
             });
             return;
         }

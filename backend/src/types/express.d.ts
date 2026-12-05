@@ -3,7 +3,7 @@ declare global {
         interface Request {
             auth?: {
                 adminId: string;
-                weddinId: string;
+                weddingId: string;
             };
         }
     }

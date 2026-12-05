@@ -6,7 +6,7 @@ import type {
 
 import { loginSchema } from "../schemas/auth.schema.js";
 import { loginAdmin } from "../services/auth.service.js";
-import { success } from "zod";
+import { prisma } from "../config/database.js";
 import { tr } from "zod/locales";
 
 export async function loginController(
@@ -41,6 +41,61 @@ export async function loginController(
         res.status(200).json({
             success: true,
             data: session
+        });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export async function getCurrentAdminController(
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> {
+    try {
+        if (!req.auth) {
+            res.status(401).json({
+                success: false,
+                message: "No estas autenticado"
+            });
+            return;
+        }
+
+        const admin = await prisma.admin.findFirst({
+            where: {
+                id: req.auth.adminId,
+                weddingId: req.auth.weddingId
+            },
+            select: {
+                id: true,
+                email: true,
+                wedding: {
+                    select: {
+                        id: true,
+                        slug: true,
+                        coupleNames: true
+                    }
+                }
+            }
+        });
+
+        if (!admin) {
+            res.status(401).json({
+                success: false,
+                message: "La sesion ya no es válida."
+            });
+            return;
+        }
+
+        res.status(200).json({
+            success: true,
+            data: {
+                admin: {
+                    id: admin.id,
+                    email: admin.email
+                },
+                wedding: admin.wedding
+            }
         });
     } catch (error) {
         next(error);
