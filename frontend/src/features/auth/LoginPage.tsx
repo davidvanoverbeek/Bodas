@@ -13,6 +13,7 @@ export default function LoginPage() {
     const { t } = useTranslation("auth");
     const { t: tc } = useTranslation("common");
     const { login, isAuthenticated } = useAuth();
+
     const [weddingSlug, setWeddingSlug] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -20,12 +21,7 @@ export default function LoginPage() {
     const [loading, setLoading] = useState(false);
 
     if (isAuthenticated) {
-        return (
-            <Navigate
-                to = "/admin/dashboard"
-                replace
-            />
-        );
+        return <Navigate to="/admin/dashboard" replace />;
     }
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -41,9 +37,7 @@ export default function LoginPage() {
                 password
             });
 
-            navigate("/admin/dashboard", {
-                replace: true
-            });
+            navigate("/admin/dashboard", { replace: true });
         } catch (error) {
             if (axios.isAxiosError(error)) {
                 if (error.response?.status === 401) {
@@ -62,131 +56,125 @@ export default function LoginPage() {
     }
 
     return (
-        <main className="min-h-screen flex items-center justify-center bg-[#f4f2ec] px-5 pt-10">
+        <main className="flex min-h-screen items-center justify-center bg-[var(--color-background)] px-5 py-10">
             <div className="w-full max-w-md">
+
                 <div className="mb-6 flex justify-end">
                     <LanguageSwitcher />
                 </div>
-                
-                <div className="text-center mb-9">
-                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#718675] text-white text-2xl font-serif">
+
+                <div className="mb-9 text-center">
+                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-primary)] font-serif text-2xl text-[var(--color-surface)] shadow-[var(--shadow-soft)]">
                         B
                     </div>
-                    
-                    <h1 className="text-3xl font-serif text-[#35463a]">
+
+                    <h1 className="font-serif text-3xl text-[var(--color-primary)]">
                         {tc("appName")}
                     </h1>
-                    
-                    <p className="mt-2 text-sm text-stone-500">
+
+                    <p className="mt-2 text-sm text-[var(--color-text-muted)]">
                         {t("eyebrow")}
                     </p>
                 </div>
 
-                <div className="rounded-2xl bg-white p-8 shadow-xl shadow-stone-200/50 border border-stone-100">
+                <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 shadow-[var(--shadow-soft)]">
+
                     <div className="mb-7">
-                        <h2 className="text-2xl font-semibold text-stone-800">
+                        <h2 className="text-2xl font-semibold text-[var(--color-text)]">
                             {t("title")}
                         </h2>
 
-                        <p className="mt-2 text-sm text-stone-500">
+                        <p className="mt-2 text-sm text-[var(--color-text-muted)]">
                             {t("description")}
                         </p>
                     </div>
 
-                    <form
-                        onSubmit={handleSubmit}
-                        className="space-y-5"
-                    >
+                    <form onSubmit={handleSubmit} className="space-y-5">
+
                         <div>
                             <label
                                 htmlFor="weddingSlug"
-                                className="block text-sm font-medium text-stone-700 mb-2"
+                                className="mb-2 block text-sm font-medium text-[var(--color-text)]"
                             >
                                 {t("weddingSlug")}
                             </label>
 
                             <input
-                                id="weddingSlug" 
+                                id="weddingSlug"
                                 type="text"
-                                value={weddingSlug} 
-                                onChange={(event) =>
-                                    setWeddingSlug(event.target.value)
-                                }
+                                value={weddingSlug}
+                                onChange={(event) => setWeddingSlug(event.target.value)}
                                 placeholder="boda-david-carmen"
                                 required
                                 autoComplete="off"
-                                className="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 outline-none transition focus:border-[#718675] focus:ring-2 focus:ring-[#718675]/20"
+                                className="form-input"
                             />
                         </div>
 
-                        <div></div><div>
+                        <div>
                             <label
                                 htmlFor="email"
-                                className="block text-sm font-medium text-stone-700 mb-2"
+                                className="mb-2 block text-sm font-medium text-[var(--color-text)]"
                             >
                                 {t("email")}
                             </label>
 
                             <input
-                                id="email" 
+                                id="email"
                                 type="email"
-                                value={email} 
-                                onChange={(event) =>
-                                    setEmail(event.target.value)
-                                }
+                                value={email}
+                                onChange={(event) => setEmail(event.target.value)}
                                 placeholder="correo@ejemplo.com"
                                 required
                                 autoComplete="username"
-                                className="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 outline-none transition focus:border-[#718675] focus:ring-2 focus:ring-[#718675]/20"
+                                className="form-input"
                             />
                         </div>
 
                         <div>
                             <label
                                 htmlFor="password"
-                                className="block text-sm font-medium text-stone-700 mb-2"
+                                className="mb-2 block text-sm font-medium text-[var(--color-text)]"
                             >
                                 {t("password")}
                             </label>
 
                             <input
-                                id="password" 
+                                id="password"
                                 type="password"
-                                value={password} 
-                                onChange={(event) =>
-                                    setPassword(event.target.value)
-                                }
+                                value={password}
+                                onChange={(event) => setPassword(event.target.value)}
                                 placeholder="Introduce tu contraseña"
                                 required
                                 autoComplete="current-password"
-                                className="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 outline-none transition focus:border-[#718675] focus:ring-2 focus:ring-[#718675]/20"
+                                className="form-input"
                             />
                         </div>
 
                         {error && (
-                                <div
-                                    role="alert"
-                                    className="rounded-lg bg-red-50 border border-red-100 p-3 text-sm text-red-700"
-                                >
-                                    {error}
-                                </div>
-                            )}
-
-                            <button
-                                type="submit"
-                                disabled={loading}
-                                className=" hover:bg-[#596f5e] disabled:opacity-60 disabled:cursor-not-allowed"
+                            <div
+                                role="alert"
+                                className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
                             >
-                                {loading
-                                    ? t("signingIn")
-                                    : t("signIn")}
-                            </button>
+                                {error}
+                            </div>
+                        )}
+
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="primary-button w-full disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                            {loading ? t("signingIn") : t("signIn")}
+                        </button>
+
                     </form>
                 </div>
 
-                <p className="mt-7 text-center text-xs text-stone-400">
+                <p className="mt-7 text-center text-xs text-[var(--color-text-muted)]">
                     Boda Online • Panel privado
                 </p>
+
             </div>
         </main>
     );

@@ -11,6 +11,7 @@ import invitationRoutes from "./routes/invitation.routes.js";
 import publicInvitationRoutes from "./routes/public-invitation.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
 import exportRoutes from "./routes/export.routes.js";
+import weddingRoutes from "./routes/wedding.routes.js";
 
 import {
     notFoundHandler,
@@ -140,6 +141,11 @@ app.use(
 app.use(
     "/api/dashboard",
     dashboardRoutes
+);
+
+app.use(
+    "/api/wedding",
+    weddingRoutes
 );
 
 app.use(

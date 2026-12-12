@@ -18,17 +18,22 @@ export default function EditInvitationModal({
     const [displayName, setDisplayName] = useState(
         invitation.displayName
     );
+
     const [maxAttendees, setMaxAttendees] = useState(
         invitation.maxAttendees
     );
+
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+
     const { t } = useTranslation("invitations");
     const { t: tc } = useTranslation("common");
+
     const confirmedAttendees =
         invitation.rsvp?.status === "ACCEPTED"
             ? invitation.rsvp._count.attendees
             : 0;
+
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -49,9 +54,7 @@ export default function EditInvitationModal({
             onClose();
 
         } catch (error) {
-
             if (axios.isAxiosError(error)) {
-
                 if (error.response?.status === 409) {
                     setError(t("editModal.capacityError"));
                 } else if (!error.response) {
@@ -59,19 +62,18 @@ export default function EditInvitationModal({
                 } else {
                     setError(t("editModal.updateError"));
                 }
-
             } else {
                 setError(tc("unexpectedError"));
             }
-
         } finally {
             setLoading(false);
         }
     }
 
+
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-primary)]/40 p-4 backdrop-blur-sm"
             onMouseDown={(event) => {
                 if (
                     event.target === event.currentTarget &&
@@ -86,25 +88,22 @@ export default function EditInvitationModal({
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="edit-invitation-title"
-                className="w-full max-w-lg rounded-2xl bg-white p-7 shadow-2xl"
+                className="w-full max-w-lg rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-7 shadow-2xl"
             >
 
-                {/* Cabecera */}
                 <div className="mb-7 flex items-start justify-between">
 
                     <div>
-
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#718675]">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary-light)]">
                             {t("modal.eyebrow")}
                         </p>
 
                         <h2
                             id="edit-invitation-title"
-                            className="mt-2 text-2xl font-serif text-stone-800"
+                            className="mt-2 font-serif text-2xl text-[var(--color-primary)]"
                         >
                             {t("editModal.title")}
                         </h2>
-
                     </div>
 
                     <button
@@ -112,24 +111,23 @@ export default function EditInvitationModal({
                         onClick={onClose}
                         disabled={loading}
                         aria-label={tc("close")}
-                        className="text-2xl text-stone-400 hover:text-stone-700"
+                        className="text-2xl text-[var(--color-text-muted)] transition hover:text-[var(--color-primary)]"
                     >
                         ×
                     </button>
 
                 </div>
 
+
                 <form
                     onSubmit={handleSubmit}
                     className="space-y-5"
                 >
 
-                    {/* Nombre */}
                     <div>
-
                         <label
                             htmlFor="editDisplayName"
-                            className="mb-2 block text-sm font-medium text-stone-700"
+                            className="mb-2 block text-sm font-medium text-[var(--color-text)]"
                         >
                             {t("modal.nameLabel")}
                         </label>
@@ -144,17 +142,15 @@ export default function EditInvitationModal({
                             minLength={2}
                             maxLength={120}
                             required
-                            className="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 outline-none transition focus:border-[#718675] focus:ring-2 focus:ring-[#718675]/20"
+                            className="form-input"
                         />
-
                     </div>
 
-                    {/* Plazas */}
-                    <div>
 
+                    <div>
                         <label
                             htmlFor="editMaxAttendees"
-                            className="mb-2 block text-sm font-medium text-stone-700"
+                            className="mb-2 block text-sm font-medium text-[var(--color-text)]"
                         >
                             {t("modal.placesLabel")}
                         </label>
@@ -170,35 +166,34 @@ export default function EditInvitationModal({
                                 setMaxAttendees(Number(event.target.value))
                             }
                             required
-                            className="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 outline-none transition focus:border-[#718675] focus:ring-2 focus:ring-[#718675]/20"
+                            className="form-input"
                         />
 
-                        <p className="mt-2 text-xs text-stone-400">
+                        <p className="mt-2 text-xs text-[var(--color-text-muted)]">
                             {t("editModal.confirmedPlaces", {
                                 count: confirmedAttendees
                             })}
                         </p>
-
                     </div>
 
-                    {/* Error */}
+
                     {error && (
                         <div
                             role="alert"
-                            className="rounded-lg border border-red-100 bg-red-50 p-3 text-sm text-red-700"
+                            className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
                         >
                             {error}
                         </div>
                     )}
 
-                    {/* Botones */}
+
                     <div className="flex gap-3 pt-3">
 
                         <button
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="flex-1 rounded-xl border border-stone-200 px-4 py-3 text-sm font-medium text-stone-600 hover:bg-stone-50"
+                            className="secondary-button flex-1"
                         >
                             {tc("cancel")}
                         </button>
@@ -212,7 +207,7 @@ export default function EditInvitationModal({
                                 maxAttendees < Math.max(1, confirmedAttendees) ||
                                 maxAttendees > 200
                             }
-                            className="flex-1 rounded-xl bg-[#718675] px-4 py-3 text-sm font-medium text-white transition hover:bg-[#596f5e] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="primary-button flex-1 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {loading
                                 ? t("editModal.saving")

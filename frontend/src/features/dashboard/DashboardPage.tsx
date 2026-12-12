@@ -9,7 +9,6 @@ interface DashboardStats {
         active: number;
         inactive: number;
     };
-
     rsvp: {
         pending: number;
         accepted: number;
@@ -17,7 +16,6 @@ interface DashboardStats {
         responded: number;
         responseRatePercentage: number;
     };
-
     attendees: {
         confirmed: number;
     };
@@ -38,6 +36,7 @@ export default function DashboardPage() {
     const [stats, setStats] = useState<DashboardStats | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<DashboardError>(null);
+
     const { t } = useTranslation("admin");
     const { t: tc } = useTranslation("common");
 
@@ -56,13 +55,9 @@ export default function DashboardPage() {
                 if (!cancelled) {
                     setStats(response.data.data);
                 }
-
             } catch (error) {
                 if (!cancelled) {
-                    if (
-                        axios.isAxiosError(error) &&
-                        !error.response
-                    ) {
+                    if (axios.isAxiosError(error) && !error.response) {
                         setError("connection");
                     } else if (axios.isAxiosError(error)) {
                         setError("load");
@@ -70,7 +65,6 @@ export default function DashboardPage() {
                         setError("unexpected");
                     }
                 }
-
             } finally {
                 if (!cancelled) {
                     setLoading(false);
@@ -83,19 +77,16 @@ export default function DashboardPage() {
         return () => {
             cancelled = true;
         };
-
     }, []);
 
-    // Cargando.
     if (loading) {
         return (
-            <div className="py-20 text-center text-stone-500">
+            <div className="py-20 text-center text-[var(--color-text-muted)]">
                 {tc("loading")}
             </div>
         );
     }
 
-    // Errores.
     if (error || !stats) {
         let errorMessage = t("noDashboardData");
 
@@ -110,104 +101,113 @@ export default function DashboardPage() {
         return (
             <div
                 role="alert"
-                className="rounded-xl border border-red-100 bg-red-50 p-5 text-red-700"
+                className="rounded-xl border border-red-200 bg-red-50 p-5 text-red-700"
             >
                 {errorMessage}
             </div>
         );
     }
 
-    // Tarjetas de estadísticas.
     const cards = [
         {
             title: t("totalInvitations"),
             value: stats.invitations.total,
             subtitle: `${stats.invitations.active} ${t("activeInvitations")}`,
             badge: t("dataLabel"),
-            color: "bg-[#eaf0e9] text-[#526c57]"
+            color: "bg-[var(--color-surface-secondary)] text-[var(--color-primary)]"
         },
         {
             title: t("pending"),
             value: stats.rsvp.pending,
             subtitle: t("waitingResponse"),
             badge: t("rsvpLabel"),
-            color: "bg-amber-50 text-amber-700"
+            color: "bg-amber-50 text-amber-800"
         },
         {
             title: t("accepted"),
             value: stats.rsvp.accepted,
             subtitle: t("acceptedDescription"),
             badge: t("rsvpLabel"),
-            color: "bg-emerald-50 text-emerald-700"
+            color: "bg-[var(--color-primary)]/10 text-[var(--color-primary)]"
         },
         {
             title: t("declined"),
             value: stats.rsvp.declined,
             subtitle: t("declinedDescription"),
             badge: t("rsvpLabel"),
-            color: "bg-rose-50 text-rose-700"
+            color: "bg-rose-50 text-rose-800"
         },
         {
             title: t("attendees"),
             value: stats.attendees.confirmed,
             subtitle: t("confirmedPeople"),
             badge: t("rsvpLabel"),
-            color: "bg-sky-50 text-sky-700"
+            color: "bg-[var(--color-surface-secondary)] text-[var(--color-primary-light)]"
         },
         {
             title: t("responses"),
             value: `${stats.rsvp.responseRatePercentage}%`,
             subtitle: `${stats.rsvp.responded} ${t("responsesReceived")}`,
             badge: t("dataLabel"),
-            color: "bg-violet-50 text-violet-700"
+            color: "bg-[var(--color-background)] text-[var(--color-primary)]"
         }
     ];
+
+    const activeInvitations = stats.invitations.active;
+
+    const acceptedWidth = activeInvitations > 0
+        ? (stats.rsvp.accepted / activeInvitations) * 100
+        : 0;
+
+    const declinedWidth = activeInvitations > 0
+        ? (stats.rsvp.declined / activeInvitations) * 100
+        : 0;
+
+    const pendingWidth = activeInvitations > 0
+        ? (stats.rsvp.pending / activeInvitations) * 100
+        : 0;
 
     return (
         <div className="space-y-8">
 
-            {/* Cabecera */}
             <div>
-                <p className="text-sm font-medium text-[#718675] uppercase tracking-wider">
+                <p className="text-sm font-medium uppercase tracking-wider text-[var(--color-primary-light)]">
                     {t("summary")}
                 </p>
 
-                <h1 className="mt-2 text-3xl font-serif text-stone-800">
+                <h1 className="mt-2 font-serif text-3xl text-[var(--color-primary)]">
                     {t("dashboardTitle")}
                 </h1>
 
-                <p className="mt-2 text-stone-500">
+                <p className="mt-2 text-[var(--color-text-muted)]">
                     {t("dashboardDescription")}
                 </p>
             </div>
 
-            {/* Tarjetas */}
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
 
                 {cards.map((card) => (
                     <article
                         key={card.title}
-                        className="rounded-2xl border border-stone-100 bg-white p-6 shadow-sm"
+                        className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)]"
                     >
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-3">
 
-                            <p className="text-sm font-medium text-stone-500">
+                            <p className="text-sm font-medium text-[var(--color-text-muted)]">
                                 {card.title}
                             </p>
 
-                            <div
-                                className={`rounded-lg px-3 py-2 text-xs font-medium ${card.color}`}
-                            >
+                            <div className={`rounded-lg px-3 py-2 text-xs font-medium ${card.color}`}>
                                 {card.badge}
                             </div>
 
                         </div>
 
-                        <p className="mt-5 text-4xl font-semibold tracking-tight text-stone-800">
+                        <p className="mt-5 text-4xl font-semibold tracking-tight text-[var(--color-text)]">
                             {card.value}
                         </p>
 
-                        <p className="mt-2 text-sm text-stone-400">
+                        <p className="mt-2 text-sm text-[var(--color-text-muted)]">
                             {card.subtitle}
                         </p>
 
@@ -216,66 +216,58 @@ export default function DashboardPage() {
 
             </div>
 
-            {/* Estado de las invitaciones */}
-            <section className="rounded-2xl border border-stone-100 bg-white p-6 shadow-sm">
+            <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)]">
 
-                <h2 className="text-xl font-serif text-stone-800">
+                <h2 className="font-serif text-xl text-[var(--color-primary)]">
                     {t("invitationStatus")}
                 </h2>
 
-                <p className="mt-2 text-sm text-stone-500">
+                <p className="mt-2 text-sm text-[var(--color-text-muted)]">
                     {t("invitationStatusDescription")}
                 </p>
 
-                <div className="mt-6 flex h-4 overflow-hidden rounded-full bg-stone-100">
+                <div className="mt-6 flex h-4 overflow-hidden rounded-full bg-[var(--color-surface-secondary)]">
 
-                    {stats.invitations.active > 0 && (
+                    {activeInvitations > 0 && (
                         <>
                             <div
-                                className="bg-[#718675]"
-                                style={{
-                                    width: `${(stats.rsvp.accepted / stats.invitations.active) * 100}%`
-                                }}
+                                className="bg-[var(--color-primary)] transition-all"
+                                style={{ width: `${acceptedWidth}%` }}
                             />
 
                             <div
-                                className="bg-rose-300"
-                                style={{
-                                    width: `${(stats.rsvp.declined / stats.invitations.active) * 100}%`
-                                }}
+                                className="bg-[var(--color-accent)] transition-all"
+                                style={{ width: `${declinedWidth}%` }}
                             />
 
                             <div
-                                className="bg-amber-200"
-                                style={{
-                                    width: `${(stats.rsvp.pending / stats.invitations.active) * 100}%`
-                                }}
+                                className="bg-[var(--color-gold)] transition-all"
+                                style={{ width: `${pendingWidth}%` }}
                             />
                         </>
                     )}
 
                 </div>
 
-                {/* Leyenda */}
                 <div className="mt-5 flex flex-wrap gap-6 text-sm">
 
                     <div className="flex items-center gap-2">
-                        <span className="h-3 w-3 rounded-full bg-[#718675]" />
-                        <span className="text-stone-600">
+                        <span className="h-3 w-3 rounded-full bg-[var(--color-primary)]" />
+                        <span className="text-[var(--color-text)]">
                             {t("acceptedLegend")}
                         </span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <span className="h-3 w-3 rounded-full bg-rose-300" />
-                        <span className="text-stone-600">
+                        <span className="h-3 w-3 rounded-full bg-[var(--color-accent)]" />
+                        <span className="text-[var(--color-text)]">
                             {t("declinedLegend")}
                         </span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <span className="h-3 w-3 rounded-full bg-amber-200" />
-                        <span className="text-stone-600">
+                        <span className="h-3 w-3 rounded-full bg-[var(--color-gold)]" />
+                        <span className="text-[var(--color-text)]">
                             {t("pendingLegend")}
                         </span>
                     </div>

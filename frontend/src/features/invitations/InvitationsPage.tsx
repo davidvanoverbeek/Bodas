@@ -21,13 +21,13 @@ import type {
 function getStatusStyles(status: RSVPStatus | undefined) {
     switch (status) {
         case "ACCEPTED":
-            return "bg-emerald-50 text-emerald-700";
+            return "bg-[var(--color-primary)]/10 text-[var(--color-primary)]";
 
         case "DECLINED":
             return "bg-rose-50 text-rose-700";
 
         default:
-            return "bg-amber-50 text-amber-700";
+            return "bg-amber-50 text-amber-800";
     }
 }
 
@@ -49,10 +49,6 @@ export default function InvitationsPage() {
     const { t: tc } = useTranslation("common");
 
 
-    // =============================================
-    // TRADUCIR ESTADOS
-    // =============================================
-
     function getStatusLabel(status: RSVPStatus | undefined) {
         switch (status) {
             case "ACCEPTED":
@@ -66,10 +62,6 @@ export default function InvitationsPage() {
         }
     }
 
-
-    // =============================================
-    // CARGAR INVITACIONES
-    // =============================================
 
     const loadInvitations = useCallback(async () => {
         setLoading(true);
@@ -95,10 +87,6 @@ export default function InvitationsPage() {
     }, [loadInvitations]);
 
 
-    // =============================================
-    // CREAR INVITACIÓN
-    // =============================================
-
     function handleInvitationCreated(invitation: Invitation) {
         setInvitations((current) => [
             invitation,
@@ -106,10 +94,6 @@ export default function InvitationsPage() {
         ]);
     }
 
-
-    // =============================================
-    // ACTUALIZAR INVITACIÓN EDITADA
-    // =============================================
 
     function handleInvitationUpdated(updated: Invitation) {
         setInvitations((current) =>
@@ -121,10 +105,6 @@ export default function InvitationsPage() {
         );
     }
 
-
-    // =============================================
-    // ACTIVAR / DESACTIVAR INVITACIÓN
-    // =============================================
 
     async function handleToggleActive(invitation: Invitation) {
         const confirmationMessage = invitation.isActive
@@ -168,10 +148,6 @@ export default function InvitationsPage() {
         }
     }
 
-
-    // =============================================
-    // ELIMINAR DEFINITIVAMENTE
-    // =============================================
 
     async function handlePermanentDelete(invitation: Invitation) {
         const confirmationMessage = t("actions.confirmDelete", {
@@ -217,10 +193,6 @@ export default function InvitationsPage() {
     }
 
 
-    // =============================================
-    // ESTADÍSTICAS
-    // =============================================
-
     const activeInvitations = invitations.filter(
         (invitation) => invitation.isActive
     );
@@ -249,19 +221,11 @@ export default function InvitationsPage() {
     );
 
 
-    // =============================================
-    // FORMATO DE FECHA
-    // =============================================
-
     const dateLocale =
         i18n.resolvedLanguage === "nl"
             ? "nl-NL"
             : "es-ES";
 
-
-    // =============================================
-    // RENDERIZADO
-    // =============================================
 
     return (
         <div className="space-y-8">
@@ -270,15 +234,15 @@ export default function InvitationsPage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
                 <div>
-                    <p className="text-sm font-medium uppercase tracking-wider text-[#718675]">
+                    <p className="text-sm font-medium uppercase tracking-wider text-[var(--color-primary-light)]">
                         {t("eyebrow")}
                     </p>
 
-                    <h1 className="mt-2 text-3xl font-serif text-stone-800">
+                    <h1 className="mt-2 font-serif text-3xl text-[var(--color-primary)]">
                         {t("title")}
                     </h1>
 
-                    <p className="mt-2 text-stone-500">
+                    <p className="mt-2 text-[var(--color-text-muted)]">
                         {t("description")}
                     </p>
                 </div>
@@ -286,7 +250,7 @@ export default function InvitationsPage() {
                 <button
                     type="button"
                     onClick={() => setShowCreateModal(true)}
-                    className="rounded-xl bg-[#718675] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#596f5e]"
+                    className="primary-button"
                 >
                     + {t("newInvitation")}
                 </button>
@@ -305,16 +269,19 @@ export default function InvitationsPage() {
                 <SummaryCard
                     title={t("accepted")}
                     value={acceptedInvitations}
+                    accent="primary"
                 />
 
                 <SummaryCard
                     title={t("pending")}
                     value={pendingInvitations}
+                    accent="gold"
                 />
 
                 <SummaryCard
                     title={t("attendees")}
                     value={confirmedAttendees}
+                    accent="secondary"
                 />
 
             </div>
@@ -324,7 +291,7 @@ export default function InvitationsPage() {
             {actionError && (
                 <div
                     role="alert"
-                    className="rounded-xl border border-red-100 bg-red-50 p-4 text-sm text-red-700"
+                    className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
                 >
                     {actionError}
                 </div>
@@ -332,17 +299,17 @@ export default function InvitationsPage() {
 
 
             {/* LISTADO */}
-            <section className="overflow-hidden rounded-2xl border border-stone-100 bg-white shadow-sm">
+            <section className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
 
                 {/* CABECERA TABLA */}
-                <div className="flex items-center justify-between border-b border-stone-100 px-6 py-5">
+                <div className="flex items-center justify-between border-b border-[var(--color-border)] px-6 py-5">
 
                     <div>
-                        <h2 className="font-serif text-xl text-stone-800">
+                        <h2 className="font-serif text-xl text-[var(--color-primary)]">
                             {t("allInvitations")}
                         </h2>
 
-                        <p className="mt-1 text-sm text-stone-400">
+                        <p className="mt-1 text-sm text-[var(--color-text-muted)]">
                             {t("updatedList")}
                         </p>
                     </div>
@@ -351,7 +318,7 @@ export default function InvitationsPage() {
                         type="button"
                         onClick={() => void loadInvitations()}
                         disabled={loading}
-                        className="rounded-lg border border-stone-200 px-4 py-2 text-sm text-stone-600 transition hover:bg-stone-50 disabled:opacity-50"
+                        className="secondary-button px-4 py-2 text-sm disabled:opacity-50"
                     >
                         {tc("refresh")}
                     </button>
@@ -362,7 +329,7 @@ export default function InvitationsPage() {
                 {/* CONTENIDO */}
                 {loading ? (
 
-                    <div className="py-16 text-center text-stone-500">
+                    <div className="py-16 text-center text-[var(--color-text-muted)]">
                         {t("loading")}
                     </div>
 
@@ -370,7 +337,7 @@ export default function InvitationsPage() {
 
                     <div
                         role="alert"
-                        className="m-6 rounded-xl border border-red-100 bg-red-50 p-5 text-sm text-red-700"
+                        className="m-6 rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-700"
                     >
                         {error}
                     </div>
@@ -379,15 +346,15 @@ export default function InvitationsPage() {
 
                     <div className="px-6 py-16 text-center">
 
-                        <div className="mb-4 text-4xl">
+                        <div className="mb-4 text-4xl text-[var(--color-primary-light)]">
                             ✉
                         </div>
 
-                        <h3 className="font-serif text-xl text-stone-700">
+                        <h3 className="font-serif text-xl text-[var(--color-primary)]">
                             {t("emptyTitle")}
                         </h3>
 
-                        <p className="mt-2 text-sm text-stone-400">
+                        <p className="mt-2 text-sm text-[var(--color-text-muted)]">
                             {t("emptyDescription")}
                         </p>
 
@@ -399,7 +366,7 @@ export default function InvitationsPage() {
 
                         <table className="w-full text-left">
 
-                            <thead className="bg-stone-50 text-xs uppercase tracking-wider text-stone-400">
+                            <thead className="bg-[var(--color-surface-secondary)] text-xs uppercase tracking-wider text-[var(--color-primary-light)]">
 
                                 <tr>
                                     <th className="px-6 py-4 font-medium">
@@ -430,7 +397,7 @@ export default function InvitationsPage() {
                             </thead>
 
 
-                            <tbody className="divide-y divide-stone-100">
+                            <tbody className="divide-y divide-[var(--color-border)]">
 
                                 {invitations.map((invitation) => {
 
@@ -447,20 +414,19 @@ export default function InvitationsPage() {
                                     return (
                                         <tr
                                             key={invitation.id}
-                                            className={`transition hover:bg-stone-50/70 ${
+                                            className={`transition hover:bg-[var(--color-background)] ${
                                                 !invitation.isActive
                                                     ? "opacity-60"
                                                     : ""
                                             }`}
                                         >
 
-                                            {/* NOMBRE */}
                                             <td className="px-6 py-5">
-                                                <p className="font-medium text-stone-800">
+                                                <p className="font-medium text-[var(--color-text)]">
                                                     {invitation.displayName}
                                                 </p>
 
-                                                <p className="mt-1 text-xs text-stone-400">
+                                                <p className="mt-1 text-xs text-[var(--color-text-muted)]">
                                                     {t("createdAt")}{" "}
                                                     {new Date(
                                                         invitation.createdAt
@@ -469,19 +435,16 @@ export default function InvitationsPage() {
                                             </td>
 
 
-                                            {/* PLAZAS */}
-                                            <td className="px-6 py-5 text-sm text-stone-600">
+                                            <td className="px-6 py-5 text-sm text-[var(--color-text)]">
                                                 {invitation.maxAttendees}
                                             </td>
 
 
-                                            {/* ASISTENTES */}
-                                            <td className="px-6 py-5 text-sm text-stone-600">
+                                            <td className="px-6 py-5 text-sm text-[var(--color-text)]">
                                                 {attendeeCount} / {invitation.maxAttendees}
                                             </td>
 
 
-                                            {/* ESTADO RSVP */}
                                             <td className="px-6 py-5">
                                                 <span
                                                     className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${getStatusStyles(status)}`}
@@ -491,13 +454,12 @@ export default function InvitationsPage() {
                                             </td>
 
 
-                                            {/* ACTIVA */}
                                             <td className="px-6 py-5">
                                                 <span
                                                     className={
                                                         invitation.isActive
-                                                            ? "text-emerald-700 text-sm"
-                                                            : "text-stone-400 text-sm"
+                                                            ? "text-sm font-medium text-[var(--color-success)]"
+                                                            : "text-sm text-[var(--color-text-muted)]"
                                                     }
                                                 >
                                                     {invitation.isActive
@@ -507,12 +469,10 @@ export default function InvitationsPage() {
                                             </td>
 
 
-                                            {/* ACCIONES */}
                                             <td className="px-6 py-5">
 
                                                 <div className="flex flex-wrap items-center gap-2">
 
-                                                    {/* EDITAR */}
                                                     <button
                                                         type="button"
                                                         onClick={() =>
@@ -522,13 +482,12 @@ export default function InvitationsPage() {
                                                             !invitation.isActive ||
                                                             isProcessing
                                                         }
-                                                        className="rounded-lg border border-stone-200 px-3 py-2 text-xs font-medium text-stone-600 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-40"
+                                                        className="rounded-lg border border-[var(--color-border)] px-3 py-2 text-xs font-medium text-[var(--color-primary)] transition hover:bg-[var(--color-surface-secondary)] disabled:cursor-not-allowed disabled:opacity-40"
                                                     >
                                                         {t("actions.edit")}
                                                     </button>
 
 
-                                                    {/* ACTIVAR / DESACTIVAR */}
                                                     <button
                                                         type="button"
                                                         onClick={() =>
@@ -538,7 +497,7 @@ export default function InvitationsPage() {
                                                         className={`rounded-lg px-3 py-2 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
                                                             invitation.isActive
                                                                 ? "bg-rose-50 text-rose-700 hover:bg-rose-100"
-                                                                : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                                                                : "bg-[var(--color-primary)]/10 text-[var(--color-primary)] hover:bg-[var(--color-primary)]/20"
                                                         }`}
                                                     >
                                                         {isProcessing
@@ -549,7 +508,6 @@ export default function InvitationsPage() {
                                                     </button>
 
 
-                                                    {/* ELIMINAR DEFINITIVAMENTE */}
                                                     <button
                                                         type="button"
                                                         onClick={() =>
@@ -581,7 +539,6 @@ export default function InvitationsPage() {
             </section>
 
 
-            {/* MODAL CREAR */}
             {showCreateModal && (
                 <CreateInvitationModal
                     onClose={() => setShowCreateModal(false)}
@@ -590,7 +547,6 @@ export default function InvitationsPage() {
             )}
 
 
-            {/* MODAL EDITAR */}
             {editingInvitation && (
                 <EditInvitationModal
                     invitation={editingInvitation}
@@ -604,24 +560,32 @@ export default function InvitationsPage() {
 }
 
 
-// =============================================
-// COMPONENTE TARJETA DE ESTADÍSTICAS
-// =============================================
-
 interface SummaryCardProps {
     title: string;
     value: number;
+    accent?: "primary" | "gold" | "secondary";
 }
 
-function SummaryCard({ title, value }: SummaryCardProps) {
-    return (
-        <article className="rounded-2xl border border-stone-100 bg-white p-5 shadow-sm">
+function SummaryCard({
+    title,
+    value,
+    accent = "primary"
+}: SummaryCardProps) {
 
-            <p className="text-sm text-stone-500">
+    const accentClasses = {
+        primary: "text-[var(--color-primary)]",
+        gold: "text-[var(--color-gold)]",
+        secondary: "text-[var(--color-primary-light)]"
+    };
+
+    return (
+        <article className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)]">
+
+            <p className="text-sm text-[var(--color-text-muted)]">
                 {title}
             </p>
 
-            <p className="mt-3 text-3xl font-semibold text-stone-800">
+            <p className={`mt-3 text-3xl font-semibold ${accentClasses[accent]}`}>
                 {value}
             </p>
 

@@ -7,16 +7,17 @@ export default function LanguageSwitcher() {
         i18n.resolvedLanguage ?? i18n.language;
 
     return (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-1">
 
             <button
                 type="button"
                 onClick={() => void i18n.changeLanguage("es")}
                 aria-pressed={currentLanguage === "es"}
-                className={`rounded-lg px-3 py-2 text-sm transition ${
+                aria-label="Cambiar idioma a español"
+                className={`rounded-md px-3 py-1.5 text-sm font-medium tracking-wide transition-all duration-200 ${
                     currentLanguage === "es"
-                        ? "bg-[#718675] text-white"
-                        : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                        ? "bg-[var(--color-primary)] text-[var(--color-surface)] shadow-sm"
+                        : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-primary)]"
                 }`}
             >
                 ES
@@ -26,10 +27,11 @@ export default function LanguageSwitcher() {
                 type="button"
                 onClick={() => void i18n.changeLanguage("nl")}
                 aria-pressed={currentLanguage === "nl"}
-                className={`rounded-lg px-3 py-2 text-sm transition ${
+                aria-label="Cambiar idioma a neerlandés"
+                className={`rounded-md px-3 py-1.5 text-sm font-medium tracking-wide transition-all duration-200 ${
                     currentLanguage === "nl"
-                        ? "bg-[#718675] text-white"
-                        : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                        ? "bg-[var(--color-primary)] text-[var(--color-surface)] shadow-sm"
+                        : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-secondary)] hover:text-[var(--color-primary)]"
                 }`}
             >
                 NL

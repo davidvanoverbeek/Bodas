@@ -8,7 +8,8 @@ import ProtectedRoute from "./features/auth/ProtectedRoute";
 import AdminLayout from "./layouts/AdminLayout";
 import DashboardPage from "./features/dashboard/DashboardPage";
 import InvitationsPage from "./features/invitations/InvitationsPage";
-import PublicInvitationPage from "./features/rsvp/PublicInvitationPage";
+import PublicInvitationPage from "./features/rsvp/pages/PublicInvitationPage";
+import WeddingSettingsPage from "./features/wedding/WeddingSettingsPage";
 
 function App() {
     return (
@@ -58,6 +59,11 @@ function App() {
                     <Route 
                         path="invitations"
                         element={<InvitationsPage />}
+                    />
+
+                    <Route
+                        path="wedding-settings"
+                        element={<WeddingSettingsPage />}
                     />
 
                 </Route>

@@ -31,5 +31,25 @@
     "rsvpLabel": "Aanwezigheid",
     "acceptedLegend": "Bevestigd",
     "declinedLegend": "Afgewezen",
-    "pendingLegend": "In afwachting"
+    "pendingLegend": "In afwachting",
+    "settingsSection": "Instellingen",
+    "weddingSettings": "Trouwinstellingen",
+    "weddingSettingsDescription": "Beheer de belangrijkste gegevens van jullie bruiloft.",
+    "coupleNames": "Namen van het bruidspaar",
+    "coupleNamesPlaceholder": "Bijv. Ana en David",
+    "weddingDate": "Trouwdatum",
+    "venueName": "Trouwlocatie",
+    "venueNamePlaceholder": "Bijv. Landgoed De Olijven",
+    "venueAddress": "Adres van de locatie",
+    "venueAddressPlaceholder": "Volledig adres van de trouwlocatie",
+    "weddingSlug": "Identificatie van de bruiloft",
+    "weddingSlugDescription": "Interne identificatie van jullie bruiloft. Deze kan hier niet worden gewijzigd.",
+    "weddingLoadError": "De gegevens van de bruiloft konden niet worden geladen.",
+    "weddingSaveError": "De wijzigingen konden niet worden opgeslagen.",
+    "weddingSaveSuccess": "De gegevens van de bruiloft zijn succesvol bijgewerkt.",
+    "weddingNamesValidation": "Vul minimaal twee tekens in voor de namen.",
+    "saveChanges": "Wijzigingen opslaan",
+    "saving": "Opslaan...",
+    "loading": "Laden..."
+
 }

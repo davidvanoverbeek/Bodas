@@ -8,19 +8,20 @@ import {
 import { useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
+import WeddingEnvelope from "../components/WeddingEnvelope";
 
 import {
     getPublicInvitation,
     submitPublicRSVP
-} from "../../services/public-invitations.service";
+} from "../../../services/public-invitations.service";
 
-import LanguageSwitcher from "../../components/common/LanguageSwitcher";
+import LanguageSwitcher from "../../../components/common/LanguageSwitcher";
 
 import type {
     PublicInvitation,
     RSVPAttendeeInput,
     SubmitRSVPInput
-} from "./rsvp.types";
+} from "../rsvp.types";
 
 interface AttendeeForm {
     firstName: string;
@@ -39,30 +40,22 @@ const createEmptyAttendee = (): AttendeeForm => ({
 export default function PublicInvitationPage() {
 
     const { token } = useParams<{ token: string }>();
-
     const { t, i18n } = useTranslation("public");
 
     const [invitation, setInvitation] =
         useState<PublicInvitation | null>(null);
-
     const [loading, setLoading] = useState(true);
-
     const [submitting, setSubmitting] = useState(false);
-
     const [error, setError] = useState("");
-
     const [success, setSuccess] = useState(false);
-
     const [status, setStatus] = useState<
         "ACCEPTED" | "DECLINED" | null
     >(null);
-
     const [attendees, setAttendees] = useState<AttendeeForm[]>([
         createEmptyAttendee()
     ]);
-
     const [message, setMessage] = useState("");
-
+    const [envelopeOpened, setEnvelopeOpened] = useState(false);
 
     // =============================================
     // CARGAR INVITACIÓN
@@ -341,6 +334,18 @@ export default function PublicInvitationPage() {
         );
     }
 
+    // =============================================
+    // SOBRE DE INVITACIÓN
+    // =============================================
+
+    if (!envelopeOpened) {
+        return (
+            <WeddingEnvelope
+                coupleNames={invitation.wedding.coupleNames}
+                onOpen={() => setEnvelopeOpened(true)}
+            />
+        );
+    }
 
     // =============================================
     // PÁGINA PRINCIPAL

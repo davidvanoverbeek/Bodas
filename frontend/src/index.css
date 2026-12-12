@@ -1,30 +1,446 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+/* =========================================
+   1. IDENTIDAD VISUAL Y PALETA DE COLORES
+========================================= */
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  color: #1f2937;
-  background: #f8fafc;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+    /* Fondos */
+    --color-background: #F8F5EF;
+    --color-surface: #FFFDFA;
+    --color-surface-secondary: #F0E9F1;
+
+    /* Identidad principal */
+    --color-primary: #594568;
+    --color-primary-light: #806B91;
+    --color-primary-soft: #D8C9DF;
+
+    /* Colores decorativos */
+    --color-accent: #B98791;
+    --color-gold: #B9A17B;
+
+    /* Textos */
+    --color-text: #514B50;
+    --color-text-muted: #897F88;
+
+    /* Bordes */
+    --color-border: #E1D6E3;
+
+    /* Estados */
+    --color-success: #718A75;
+    --color-danger: #B66F72;
+    --color-warning: #B99A65;
+
+    /* Sombras */
+    --shadow-soft: 0 8px 30px rgba(89, 69, 104, 0.08);
+    --shadow-card: 0 4px 18px rgba(89, 69, 104, 0.06);
+
+    /* Tipografías */
+    --font-primary: "Cormorant Garamond", Georgia, serif;
+    --font-script: "Great Vibes", cursive;
+    --font-interface: Arial, Helvetica, sans-serif;
 }
 
+
+/* =========================================
+   2. RESET Y ESTILOS GENERALES
+========================================= */
+
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+    background-color: var(--color-background);
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-interface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 button,
 input,
 textarea,
 select {
-  font: inherit;
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+img {
+    max-width: 100%;
+    display: block;
 }
 
 a {
-  text-decoration: none;
+    color: inherit;
+    text-decoration: none;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   3. ELEMENTOS GENERALES DE LA APLICACIÓN
+========================================= */
+
+.app-background {
+    min-height: 100vh;
+    background-color: var(--color-background);
+}
+
+.surface-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+}
+
+.primary-button {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    padding: 11px 22px;
+    transition: all 0.25s ease;
+}
+
+.primary-button:hover {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+}
+
+.secondary-button {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary-soft);
+    border-radius: 6px;
+    padding: 11px 22px;
+    transition: all 0.25s ease;
+}
+
+.secondary-button:hover {
+    background-color: var(--color-surface-secondary);
+}
+
+.form-input {
+    width: 100%;
+    padding: 11px 13px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-text);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 0 3px rgba(128, 107, 145, 0.12);
+}
+
+
+/* =========================================
+   4. EXPERIENCIA DE APERTURA DEL SOBRE
+========================================= */
+
+.envelope-screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #FFFDFA 0%,
+            var(--color-background) 100%
+        );
+}
+
+.envelope-content {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    animation: envelopeEntrance 1s ease both;
+}
+
+.envelope-eyebrow {
+    font-family: var(--font-primary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: var(--color-primary-light);
+    margin-bottom: 15px;
+}
+
+.envelope-title {
+    font-family: var(--font-primary);
+    font-size: clamp(32px, 7vw, 46px);
+    font-weight: 400;
+    color: var(--color-primary);
+    margin: 0 0 45px;
+}
+
+
+/* =========================================
+   5. ESTRUCTURA DEL SOBRE
+========================================= */
+
+.envelope {
+    position: relative;
+    width: min(100%, 390px);
+    height: 245px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+/* Parte trasera */
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-surface-secondary);
+    border: 1px solid var(--color-primary-soft);
+    border-radius: 5px;
+    z-index: 1;
+}
+
+/* Carta interior */
+
+.envelope-letter {
+    position: absolute;
+    width: 82%;
+    height: 90%;
+    left: 9%;
+    top: 5%;
+    background-color: var(--color-surface);
+    border: 1px solid #E1D6C6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition:
+        transform 1.3s ease,
+        opacity 0.8s ease;
+}
+
+.letter-initials {
+    font-family: var(--font-script);
+    font-size: 38px;
+    color: var(--color-primary);
+    padding: 10px;
+    text-align: center;
+}
+
+/* Laterales del sobre */
+
+.envelope-left,
+.envelope-right,
+.envelope-bottom {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+}
+
+.envelope-left {
+    background-color: var(--color-primary-soft);
+    clip-path: polygon(0 0, 52% 55%, 0 100%);
+}
+
+.envelope-right {
+    background-color: #CDBBD5;
+    clip-path: polygon(100% 0, 48% 55%, 100% 100%);
+}
+
+.envelope-bottom {
+    background-color: #E5D7E8;
+    clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+}
+
+/* Solapa */
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background-color: #C4B0CE;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top center;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+
+/* =========================================
+   6. SELLO DE LACRE
+========================================= */
+
+.wax-seal {
+    position: absolute;
+    z-index: 5;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 3px solid #9A6B75;
+    background-color: #89515E;
+    color: #F9E9DC;
+    font-size: 25px;
+    box-shadow: 0 4px 12px rgba(99, 64, 74, 0.35);
+    transition:
+        opacity 0.4s ease,
+        transform 0.3s ease;
+}
+
+.wax-seal:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.wax-seal:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   7. ANIMACIÓN DE APERTURA
+========================================= */
+
+.envelope.is-opening .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.is-opening .wax-seal {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.envelope.is-opening .envelope-letter {
+    transform: translateY(-130px);
+}
+
+.envelope-instruction {
+    font-family: var(--font-primary);
+    font-size: 19px;
+    color: var(--color-primary-light);
+    margin-top: 40px;
+}
+
+.envelope-couple {
+    font-family: var(--font-script);
+    font-size: 30px;
+    color: var(--color-primary);
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   8. ANIMACIONES GENERALES
+========================================= */
+
+@keyframes envelopeEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease both;
+}
+
+.slide-up {
+    animation: slideUp 0.6s ease both;
+}
+
+
+/* =========================================
+   9. RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+    .envelope {
+        height: 215px;
+    }
+
+    .envelope-title {
+        margin-bottom: 35px;
+    }
+
+    .envelope-instruction {
+        font-size: 17px;
+        margin-top: 35px;
+    }
+
+    .letter-initials {
+        font-size: 32px;
+    }
+}
+
+
+/* =========================================
+   10. ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
