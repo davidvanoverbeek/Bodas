@@ -1,0 +1,17 @@
+{
+    "appName": "Boda Online",
+    "adminPanel": "Panel de administración",
+    "logout": "Cerrar sesión",
+    "loading": "Cargando...",
+    "refresh": "Actualizar",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "create": "Crear",
+    "save": "Guardar",
+    "yes": "Sí",
+    "no": "No",
+    "error": "Error",
+    "unexpectedError": "Ha ocurrido un error inesperado.",
+    "connectionError": "No se ha podido conectar con el servidor.",
+    "sessionExpired": "Tu sesión ha caducado. Inicia sesión nuevamente."
+}

@@ -16,7 +16,8 @@ import {
     getInvitationById,
     updateInvitation,
     deactivateInvitation,
-    InvitationCapacityError
+    InvitationCapacityError,
+    permanentlyDeleteInvitation
 } from "../services/invitation.service.js";
 
 
@@ -70,7 +71,7 @@ export async function getInvitationsController(
 
     if (!weddingId) {
         res.status(401).json({
-            success: true,
+            success: false,
             message: "No estas autenticado."
         });
         return;
@@ -96,7 +97,7 @@ export async function getInvitationController(req: Request,
 
     if (!weddingId) {
         res.status(401).json({
-            success: true,
+            success: false,
             message: "No estas autenticado."
         });
         return;
@@ -245,6 +246,54 @@ export async function deactivateInvitationController(
             success: true,
             message: "Invitación desactivada correctamente.",
             data: invitation
+        });
+    } catch (error) {
+        next(error);
+    }
+}
+
+export async function permanentlyDeleteInvitationController(
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> {
+    const weddingId = req.auth?.weddingId;
+
+    if (!weddingId) {
+        res.status(401).json({
+            success: false,
+            message: "No estás autenticado."
+        });
+        return;
+    }
+
+    const validation = invitationIdSchema.safeParse(req.params);
+
+    if (!validation.success) {
+        res.status(400).json({
+            success: false,
+            message: "El identificador no es válido."
+        });
+        return;
+    }
+
+    try {
+        const deleted = await permanentlyDeleteInvitation(
+            weddingId,
+            validation.data.id
+        );
+
+        if (!deleted) {
+            res.status(404).json({
+                success: false,
+                message: "No se ha encontrado la invitación."
+            });
+            return;
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Invitación eliminada definitivamente."
         });
     } catch (error) {
         next(error);

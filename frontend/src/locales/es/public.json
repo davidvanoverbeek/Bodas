@@ -1,0 +1,56 @@
+{
+    "loading": "Cargando vuestra invitación...",
+    "notFoundTitle": "Invitación no disponible",
+    "notFound": "El enlace no existe, ha caducado o ya no está disponible.",
+    "connectionError": "No se ha podido conectar con el servidor.",
+    "loadError": "No se ha podido cargar la invitación.",
+
+    "weddingSubtitle": "Una celebración muy especial",
+    "weAreGettingMarried": "¡Nos casamos!",
+    "invitationFor": "Tenemos el placer de invitar a",
+    "invitationMessage": "Nos haría muchísima ilusión compartir este día tan especial con vosotros.",
+
+    "date": "La fecha",
+    "location": "El lugar",
+
+    "rsvpTitle": "Confirmación de asistencia",
+    "rsvpDescription": "¿Podremos contar contigo para celebrar este día?",
+    "maximumAttendees": "Esta invitación dispone de un máximo de {{count}} plazas.",
+
+    "accept": "¡Sí, asistiré!",
+    "decline": "No podré asistir",
+
+    "attendeesTitle": "¿Quiénes asistiréis?",
+    "attendeesDescription": "Indica los nombres de todas las personas que asistirán.",
+    "attendeeNumber": "Asistente {{number}}",
+
+    "firstName": "Nombre",
+    "lastName": "Apellidos",
+
+    "addAttendee": "Añadir otra persona",
+    "removeAttendee": "Eliminar persona",
+
+    "isChild": "Es menor de edad",
+
+    "dietaryRequirements": "Alergias e intolerancias",
+    "dietaryPlaceholder": "Indica cualquier alergia o necesidad alimentaria",
+    "dietaryPrivacyNotice": "Por privacidad, las necesidades alimentarias anteriores no se muestran. Si estás modificando tu respuesta, vuelve a indicarlas.",
+
+    "message": "Observaciones",
+    "messagePlaceholder": "¿Quieres dejarnos algún mensaje?",
+
+    "submit": "Enviar confirmación",
+    "submitting": "Enviando respuesta...",
+
+    "successTitle": "¡Muchas gracias!",
+    "successDescription": "Hemos recibido vuestra respuesta correctamente.",
+
+    "chooseResponse": "Selecciona si asistirás o no.",
+    "requiredAttendeeName": "Debes introducir el nombre y los apellidos de todos los asistentes.",
+    "tooManyAttendees": "Has superado el número máximo de plazas.",
+    "capacityError": "El número de asistentes supera las plazas disponibles.",
+    "validationError": "Comprueba los datos introducidos.",
+    "submitError": "No se ha podido guardar tu respuesta.",
+
+    "footer": "Con cariño, David y Carmen"
+}

@@ -1,0 +1,91 @@
+import { api } from "./api";
+
+import type {
+    Invitation,
+    InvitationsApiResponse
+} from "../features/invitations/invitation.types";
+
+export interface CreateInvitationInput {
+    displayName: string;
+    maxAttendees: number;
+}
+
+export interface UpdateInvitationInput {
+    displayName?: string;
+    maxAttendees?: number;
+    isActive?: boolean;
+}
+
+export interface CreateInvitationResponse {
+    success: boolean;
+    data: {
+        invitation: Invitation;
+        token: string;
+    };
+}
+
+interface InvitationApiResponse {
+    success: boolean;
+    data: Invitation;
+}
+
+interface DeleteInvitationresponse {
+    success: boolean;
+    message: string;
+}
+
+// Obtener todas las invitaciones.
+export async function getInvitations(): Promise<Invitation[]> {
+    const response = await api.get<InvitationsApiResponse>(
+        "/invitations"
+    );
+
+    return response.data.data;
+}
+
+// Crear una invitación.
+export async function createInvitation(
+    data: CreateInvitationInput
+) {
+    const response = await api.post<CreateInvitationResponse>(
+        "/invitations",
+        data
+    );
+
+    return response.data.data;
+}
+
+// Modificar una invitación.
+export async function updateInvitation(
+    id: string,
+    data: UpdateInvitationInput
+): Promise<Invitation> {
+    const response = await api.patch<InvitationApiResponse>(
+        `/invitations/${id}`,
+        data
+    );
+
+    return response.data.data;
+}
+
+// Desactivar una invitación.
+export async function deactivateInvitation(
+    id: string
+): Promise<Invitation> {
+    const response = await api.delete<InvitationApiResponse>(
+        `/invitations/${id}`
+    );
+
+    return response.data.data;
+}
+
+// Eliminar una invitacion
+export async function permanentlyDeleteInvitation(
+    id: string
+) : Promise<DeleteInvitationresponse> {
+    const response = await api.delete(
+        `/invitations/${id}/permanent`
+    );
+
+    return response.data;
+}

@@ -158,3 +158,16 @@ export async function deactivateInvitation(
     return getInvitationById(weddingId, invitationId);
 }
 
+export async function permanentlyDeleteInvitation(
+    weddingId: string,
+    invitationId: string
+) {
+    const result = await prisma.invitation.deleteMany({
+        where: {
+            id: invitationId,
+            weddingId
+        }
+    });
+
+    return result.count > 0;
+}

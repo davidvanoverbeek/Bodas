@@ -1,0 +1,17 @@
+{
+    "appName": "Online Bruiloft",
+    "adminPanel": "Beheerderspaneel",
+    "logout": "Uitloggen",
+    "loading": "Laden...",
+    "refresh": "Vernieuwen",
+    "close": "Sluiten",
+    "cancel": "Annuleren",
+    "create": "Aanmaken",
+    "save": "Opslaan",
+    "yes": "Ja",
+    "no": "Nee",
+    "error": "Fout",
+    "unexpectedError": "Er is een onverwachte fout opgetreden.",
+    "connectionError": "Er kon geen verbinding met de server worden gemaakt.",
+    "sessionExpired": "Je sessie is verlopen. Log opnieuw in."
+}

@@ -1,0 +1,56 @@
+{
+    "loading": "Jullie uitnodiging wordt geladen...",
+    "notFoundTitle": "Uitnodiging niet beschikbaar",
+    "notFound": "De link bestaat niet, is verlopen of is niet meer beschikbaar.",
+    "connectionError": "Er kon geen verbinding met de server worden gemaakt.",
+    "loadError": "De uitnodiging kon niet worden geladen.",
+
+    "weddingSubtitle": "Een heel bijzondere viering",
+    "weAreGettingMarried": "Wij gaan trouwen!",
+    "invitationFor": "Met veel plezier nodigen wij uit",
+    "invitationMessage": "We zouden het geweldig vinden om deze bijzondere dag samen met jullie te vieren.",
+
+    "date": "De datum",
+    "location": "De locatie",
+
+    "rsvpTitle": "Aanwezigheid bevestigen",
+    "rsvpDescription": "Mogen we op jullie rekenen om deze dag samen te vieren?",
+    "maximumAttendees": "Deze uitnodiging is geldig voor maximaal {{count}} gasten.",
+
+    "accept": "Ja, ik ben erbij!",
+    "decline": "Ik kan helaas niet aanwezig zijn",
+
+    "attendeesTitle": "Wie zijn er aanwezig?",
+    "attendeesDescription": "Vul de namen in van iedereen die aanwezig zal zijn.",
+    "attendeeNumber": "Gast {{number}}",
+
+    "firstName": "Voornaam",
+    "lastName": "Achternaam",
+
+    "addAttendee": "Nog iemand toevoegen",
+    "removeAttendee": "Gast verwijderen",
+
+    "isChild": "Is minderjarig",
+
+    "dietaryRequirements": "Allergieën en dieetwensen",
+    "dietaryPlaceholder": "Vermeld eventuele allergieën of dieetwensen",
+    "dietaryPrivacyNotice": "Om privacyredenen worden eerdere dieetwensen niet getoond. Geef deze opnieuw door wanneer je je antwoord wijzigt.",
+
+    "message": "Opmerkingen",
+    "messagePlaceholder": "Willen jullie ons nog iets laten weten?",
+
+    "submit": "Reactie versturen",
+    "submitting": "Reactie wordt verstuurd...",
+
+    "successTitle": "Hartelijk dank!",
+    "successDescription": "We hebben jullie reactie goed ontvangen.",
+
+    "chooseResponse": "Geef aan of je aanwezig zult zijn.",
+    "requiredAttendeeName": "Vul de voor- en achternaam van alle aanwezige gasten in.",
+    "tooManyAttendees": "Het maximale aantal gasten is overschreden.",
+    "capacityError": "Het aantal gasten overschrijdt het beschikbare aantal plaatsen.",
+    "validationError": "Controleer de ingevulde gegevens.",
+    "submitError": "Je reactie kon niet worden opgeslagen.",
+
+    "footer": "Liefs, David en Carmen"
+}
