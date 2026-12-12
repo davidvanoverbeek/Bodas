@@ -1,6 +1,8 @@
 import { Router } from "express";
-
 import { authenticateAdmin } from "../middlewares/auth.middleware.js";
+import {
+    getAdminRsvpResponsesController
+} from "../controllers/admin-rsvp.controller.js";
 
 import {
     createInvitationController,
@@ -19,6 +21,7 @@ router.use(authenticateAdmin);
 router.post("/", createInvitationController);
 
 router.get("/", getInvitationsController);
+router.get("/responses", getAdminRsvpResponsesController);
 router.get("/:id", getInvitationController);
 
 router.patch("/:id", updateInvitationController);

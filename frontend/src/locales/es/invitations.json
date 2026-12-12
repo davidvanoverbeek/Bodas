@@ -81,5 +81,52 @@
     "tokenWarning": "Guarda este enlace. Si lo pierdes, podrás generar uno nuevo desde el panel, pero el enlace anterior dejará de funcionar.",
     "createError": "No se pudo crear la invitación."
   },
-  "whatsappMessage": "¡Hola! {{name}}, aquí tienes tu invitación a nuestra boda. Confirma tu asistencia en este enlace: {{url}}"
+  "whatsappMessage": "¡Hola! {{name}}, aquí tienes tu invitación a nuestra boda. Confirma tu asistencia en este enlace: {{url}}",
+  "confirmations": {
+      "nav": "Confirmaciones",
+      "eyebrow": "GESTIÓN DE RESPUESTAS",
+      "title": "Confirmaciones",
+      "description": "Consulta las respuestas y los asistentes de vuestra boda.",
+      "loading": "Cargando confirmaciones...",
+      "loadError": "No se pudieron cargar las confirmaciones.",
+      "exportError": "No se pudo exportar la información.",
+      "exportCsv": "Exportar CSV",
+      "exportExcel": "Exportar Excel",
+      "stats": {
+          "total": "Invitaciones",
+          "accepted": "Confirmadas",
+          "pending": "Pendientes",
+          "declined": "Rechazadas",
+          "attendees": "Asistentes confirmados"
+      },
+      "listTitle": "Respuestas de invitados",
+      "results": "{{count}} resultados",
+      "search": "Buscar invitado o familia...",
+      "filters": {
+          "all": "Todos los estados",
+          "accepted": "Confirmadas",
+          "pending": "Pendientes",
+          "declined": "Rechazadas"
+      },
+      "status": {
+          "accepted": "Confirmada",
+          "pending": "Pendiente",
+          "declined": "Rechazada"
+      },
+      "places": "{{count}} plazas disponibles",
+      "attendeesCount": "{{count}} asistentes",
+      "responseDate": "Fecha de respuesta",
+      "invitationStatus": "Estado del enlace",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "attendeesTitle": "Asistentes",
+      "child": "Menor",
+      "dietary": "Alergias e intolerancias",
+      "message": "Observaciones",
+      "noResponse": "Este invitado todavía no ha respondido.",
+      "declinedMessage": "Esta invitación ha sido rechazada.",
+      "emptyTitle": "No se encontraron invitaciones",
+      "emptyDescription": "Prueba a cambiar los filtros o el término de búsqueda.",
+      "refresh": "Actualizar"
+  }
 }

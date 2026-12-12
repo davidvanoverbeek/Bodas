@@ -81,5 +81,52 @@
     "tokenWarning": "Bewaar deze link goed. Als je hem kwijtraakt, kun je vanuit het beheerpaneel een nieuwe aanmaken. De oude link werkt dan niet meer.",
     "createError": "De uitnodiging kon niet worden aangemaakt."
   },
-  "whatsappMessage": "Hallo {{name}}! Hier is jullie uitnodiging voor onze bruiloft. Bevestig jullie aanwezigheid via deze link: {{url}}"
+  "whatsappMessage": "Hallo {{name}}! Hier is jullie uitnodiging voor onze bruiloft. Bevestig jullie aanwezigheid via deze link: {{url}}",
+  "confirmations": {
+      "nav": "Bevestigingen",
+      "eyebrow": "BEHEER VAN REACTIES",
+      "title": "Bevestigingen",
+      "description": "Bekijk de reacties en gasten van jullie bruiloft.",
+      "loading": "Bevestigingen laden...",
+      "loadError": "De bevestigingen konden niet worden geladen.",
+      "exportError": "De gegevens konden niet worden geëxporteerd.",
+      "exportCsv": "CSV exporteren",
+      "exportExcel": "Excel exporteren",
+      "stats": {
+          "total": "Uitnodigingen",
+          "accepted": "Bevestigd",
+          "pending": "In afwachting",
+          "declined": "Afgewezen",
+          "attendees": "Bevestigde gasten"
+      },
+      "listTitle": "Reacties van gasten",
+      "results": "{{count}} resultaten",
+      "search": "Zoek gast of familie...",
+      "filters": {
+          "all": "Alle statussen",
+          "accepted": "Bevestigd",
+          "pending": "In afwachting",
+          "declined": "Afgewezen"
+      },
+      "status": {
+          "accepted": "Bevestigd",
+          "pending": "In afwachting",
+          "declined": "Afgewezen"
+      },
+      "places": "{{count}} beschikbare plaatsen",
+      "attendeesCount": "{{count}} gasten",
+      "responseDate": "Reactiedatum",
+      "invitationStatus": "Status van de link",
+      "active": "Actief",
+      "inactive": "Inactief",
+      "attendeesTitle": "Gasten",
+      "child": "Kind",
+      "dietary": "Allergieën en intoleranties",
+      "message": "Opmerkingen",
+      "noResponse": "Deze gast heeft nog niet gereageerd.",
+      "declinedMessage": "Deze uitnodiging is afgewezen.",
+      "emptyTitle": "Geen uitnodigingen gevonden",
+      "emptyDescription": "Probeer de filters of zoekterm aan te passen.",
+      "refresh": "Vernieuwen"
+  }
 }

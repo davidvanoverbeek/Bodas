@@ -179,3 +179,41 @@ export async function submitRsvp(
         "No se pudo completar la confirmación de asistencia."
     );
 }
+
+export async function getAdminRsvpResponses(weddingId: string) {
+    return prisma.invitation.findMany({
+        where: {
+            weddingId
+        },
+        select: {
+            id: true,
+            displayName: true,
+            maxAttendees: true,
+            isActive: true,
+
+            rsvp: {
+                select: {
+                    status: true,
+                    message: true,
+                    submittedAt: true,
+
+                    attendees: {
+                        select: {
+                            id: true,
+                            firstName: true,
+                            lastName: true,
+                            dietaryRequirements: true,
+                            isChild: true
+                        },
+                        orderBy: {
+                            createdAt: "asc"
+                        }
+                    }
+                }
+            }
+        },
+        orderBy: {
+            displayName: "asc"
+        }
+    });
+}

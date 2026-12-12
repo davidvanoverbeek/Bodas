@@ -81,10 +81,13 @@ export default function AdminLayout() {
                         {t("invitations")}
                     </NavLink>
 
-                    <div className="flex items-center justify-between rounded-xl px-4 py-3 text-sm text-[var(--color-text-muted)]">
-                        <span>♡ {t("guests")}</span>
-                        <span className="text-xs">{t("commingSoon")}</span>
-                    </div>
+                    <NavLink
+                        to="/admin/confirmations"
+                        className={navLinkClass}
+                    >
+                        <span>♡</span>
+                        {t("confirmations", { ns: "invitations" })}
+                    </NavLink>
 
                     <div className="my-4 border-t border-[var(--color-border)]" />
 

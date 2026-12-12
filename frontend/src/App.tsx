@@ -10,6 +10,7 @@ import DashboardPage from "./features/dashboard/DashboardPage";
 import InvitationsPage from "./features/invitations/InvitationsPage";
 import PublicInvitationPage from "./features/rsvp/pages/PublicInvitationPage";
 import WeddingSettingsPage from "./features/wedding/WeddingSettingsPage";
+import ConfirmationsPage from "./features/rsvp/ConfirmationsPage";
 
 function App() {
     return (
@@ -59,6 +60,11 @@ function App() {
                     <Route 
                         path="invitations"
                         element={<InvitationsPage />}
+                    />
+
+                    <Route
+                        path="confirmations"
+                        element={<ConfirmationsPage />}
                     />
 
                     <Route
