@@ -27,6 +27,7 @@
   "actions": {
     "column": "Acciones",
     "edit": "Editar",
+    "share": "Compartir",
     "deactivate": "Desactivar",
     "activate": "Reactivar",
     "delete": "Eliminar",
@@ -36,6 +37,20 @@
     "statusError": "No se pudo cambiar el estado de la invitación.",
     "deleteError": "No se pudo eliminar la invitación.",
     "notFound": "La invitación ya no existe o ha sido eliminada."
+  },
+  "share": {
+    "eyebrow": "COMPARTIR INVITACIÓN",
+    "title": "Tu enlace personalizado",
+    "confirmRegenerate": "Vas a generar un enlace nuevo para {{name}}. El enlace anterior dejará de funcionar. ¿Quieres continuar?",
+    "warning": "Importante: el enlace anterior ha quedado invalidado. Utiliza únicamente este nuevo enlace para compartir la invitación.",
+    "linkLabel": "Enlace personalizado",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "copyError": "No se pudo copiar el enlace.",
+    "whatsapp": "Compartir por WhatsApp",
+    "generateError": "No se pudo generar un nuevo enlace.",
+    "inactiveTooltip": "Activa la invitación antes de compartirla.",
+    "whatsappMessage": "¡Hola! {{name}}, tenemos el placer de invitaros a nuestra boda. Podéis consultar vuestra invitación y confirmar asistencia aquí: {{url}}"
   },
   "editModal": {
     "title": "Editar invitación",
@@ -63,8 +78,8 @@
     "copied": "Enlace copiado",
     "copyError": "No se pudo copiar el enlace.",
     "whatsapp": "Compartir por WhatsApp",
-    "tokenWarning": "Guarda este enlace. Es único y no se puede volver a consultar desde el panel.",
+    "tokenWarning": "Guarda este enlace. Si lo pierdes, podrás generar uno nuevo desde el panel, pero el enlace anterior dejará de funcionar.",
     "createError": "No se pudo crear la invitación."
   },
-  "whatsappMessage": "¡Hola! Aquí tienes tu invitación a nuestra boda. Confirma tu asistencia en este enlace: {{url}}"
+  "whatsappMessage": "¡Hola! {{name}}, aquí tienes tu invitación a nuestra boda. Confirma tu asistencia en este enlace: {{url}}"
 }

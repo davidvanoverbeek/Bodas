@@ -79,7 +79,8 @@ export default function CreateInvitationModal({
 
     const whatsappMessage = encodeURIComponent(
         t("whatsappMessage", {
-            link: invitationLink
+            name: displayName,
+            url: invitationLink
         })
     );
 

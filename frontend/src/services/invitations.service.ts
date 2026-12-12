@@ -89,3 +89,20 @@ export async function permanentlyDeleteInvitation(
 
     return response.data;
 }
+
+export async function regenerateInvitationLink(
+    id: string
+): Promise<{
+    invitation: Invitation;
+    token: string;
+}> {
+    const response = await api.post<{
+        success: boolean;
+        data: {
+            invitation: Invitation;
+            token: string;
+        };
+    }>(`/invitations/${id}/regenerate-link`);
+
+    return response.data.data;
+}

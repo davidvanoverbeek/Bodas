@@ -7,7 +7,7 @@ export interface Invitation {
     maxAttendees: number;
     isActive: boolean;
     createdAt: string;
-    updateAt: string;
+    updatedAt: string;
 
     rsvp: {
         status: RSVPStatus;

@@ -17,7 +17,8 @@ import {
     updateInvitation,
     deactivateInvitation,
     InvitationCapacityError,
-    permanentlyDeleteInvitation
+    permanentlyDeleteInvitation,
+    regenerateInvitationToken
 } from "../services/invitation.service.js";
 
 
@@ -62,6 +63,7 @@ export async function createInvitationController(
     }
 }
 
+
 export async function getInvitationsController(
     req: Request,
     res: Response,
@@ -78,18 +80,20 @@ export async function getInvitationsController(
     }
 
     try {
-        const invitation = await getInvitations(weddingId);
+        const invitations = await getInvitations(weddingId);
 
         res.status(200).json({
             success: true,
-            data: invitation
+            data: invitations
         });
     } catch (error) {
         next(error);
     }
 }
 
-export async function getInvitationController(req: Request,
+
+export async function getInvitationController(
+    req: Request,
     res: Response,
     next: NextFunction
 ): Promise<void> {
@@ -135,6 +139,7 @@ export async function getInvitationController(req: Request,
         next(error);
     }
 }
+
 
 export async function updateInvitationController(
     req: Request,
@@ -251,6 +256,59 @@ export async function deactivateInvitationController(
         next(error);
     }
 }
+
+
+export async function regenerateInvitationTokenController(
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> {
+    const weddingId = req.auth?.weddingId;
+
+    if (!weddingId) {
+        res.status(401).json({
+            success: false,
+            message: "No estás autenticado."
+        });
+        return;
+    }
+
+    const validation = invitationIdSchema.safeParse(req.params);
+
+    if (!validation.success) {
+        res.status(400).json({
+            success: false,
+            message: "El identificador no es válido."
+        });
+        return;
+    }
+
+    try {
+        const result = await regenerateInvitationToken(
+            weddingId,
+            validation.data.id
+        );
+
+        if (!result) {
+            res.status(404).json({
+                success: false,
+                message: "No se ha encontrado la invitación."
+            });
+            return;
+        }
+
+        res.setHeader("Cache-Control", "no-store");
+
+        res.status(200).json({
+            success: true,
+            message: "Se ha generado un nuevo enlace.",
+            data: result
+        });
+    } catch (error) {
+        next(error);
+    }
+}
+
 
 export async function permanentlyDeleteInvitationController(
     req: Request,

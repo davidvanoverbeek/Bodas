@@ -6,7 +6,9 @@ import {
     useState,
     type ReactNode
 } from "react";
+
 import { api, setAccessToken } from "../../services/api";
+
 import type {
     AdminIdentity,
     WeddingIdentity,
@@ -60,6 +62,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
         setWedding(null);
     }
 
+    function updateWeddingData(updatedWedding: WeddingIdentity) {
+        setWedding(updatedWedding);
+    }
+
     useEffect(() => {
         function handleSessionExpired() {
             setAccessToken(null);
@@ -86,12 +92,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
         wedding,
         isAuthenticated: Boolean(token && admin && wedding),
         login,
-        logout
+        logout,
+        updateWeddingData
     }), [admin, wedding, token]);
 
     return (
         <AuthContext.Provider value={value}>
-            { children }
+            {children}
         </AuthContext.Provider>
     );
 }

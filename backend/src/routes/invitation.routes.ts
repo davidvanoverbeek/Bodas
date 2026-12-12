@@ -8,7 +8,8 @@ import {
     getInvitationController,
     updateInvitationController,
     deactivateInvitationController,
-    permanentlyDeleteInvitationController
+    permanentlyDeleteInvitationController,
+    regenerateInvitationTokenController
 } from "../controllers/invitation.controller.js";
 
 const router = Router();
@@ -22,7 +23,13 @@ router.get("/:id", getInvitationController);
 
 router.patch("/:id", updateInvitationController);
 
+router.post(
+    "/:id/regenerate-link",
+    regenerateInvitationTokenController
+);
+
 router.delete("/:id", deactivateInvitationController);
+
 router.delete(
     "/:id/permanent",
     permanentlyDeleteInvitationController

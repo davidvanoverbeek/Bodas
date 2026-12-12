@@ -26,6 +26,7 @@ const invitationAdminSelect = {
         }
     }
 } as const;
+
 export class InvitationCapacityError extends Error {
     constructor(message: string) {
         super(message);
@@ -90,18 +91,18 @@ export async function updateInvitation(
             id: invitationId,
             weddingId
         },
-    select: {
-        rsvp: {
-            select: {
-                status: true,
-                _count: {
-                    select: {
-                        attendees: true
+        select: {
+            rsvp: {
+                select: {
+                    status: true,
+                    _count: {
+                        select: {
+                            attendees: true
+                        }
                     }
                 }
             }
         }
-    }
     });
 
     if (!currentInvitation) {
@@ -113,14 +114,13 @@ export async function updateInvitation(
             currentInvitation.rsvp?.status === "ACCEPTED"
                 ? currentInvitation.rsvp._count.attendees
                 : 0;
-    
+
         if (data.maxAttendees < confirmedAttendees) {
             throw new InvitationCapacityError(
                 `No puedes establecer menos de ${confirmedAttendees} plazas: ya hay asistentes confirmados.`
             );
         }
     }
-
 
     const result = await prisma.invitation.updateMany({
         where: {
@@ -156,6 +156,41 @@ export async function deactivateInvitation(
     }
 
     return getInvitationById(weddingId, invitationId);
+}
+
+export async function regenerateInvitationToken(
+    weddingId: string,
+    invitationId: string
+) {
+    const { token, tokenHash } = createInvitationToken();
+
+    const result = await prisma.invitation.updateMany({
+        where: {
+            id: invitationId,
+            weddingId
+        },
+        data: {
+            tokenHash
+        }
+    });
+
+    if (result.count === 0) {
+        return null;
+    }
+
+    const invitation = await getInvitationById(
+        weddingId,
+        invitationId
+    );
+
+    if (!invitation) {
+        return null;
+    }
+
+    return {
+        invitation,
+        token
+    };
 }
 
 export async function permanentlyDeleteInvitation(

@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "../auth/AuthContext";
 
 import {
     getWedding,
@@ -38,13 +39,12 @@ function formatDateForInput(date: string | null): string {
 
 export default function WeddingSettingsPage() {
     const { t } = useTranslation("admin");
+    const { updateWeddingData } = useAuth();
 
     const [wedding, setWedding] = useState<Wedding | null>(null);
     const [formData, setFormData] = useState<FormData>(initialFormData);
-
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
-
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
@@ -114,6 +114,12 @@ export default function WeddingSettingsPage() {
             });
 
             setWedding(updatedWedding);
+
+            updateWeddingData({
+                id: updatedWedding.id,
+                slug: updatedWedding.slug,
+                coupleNames: updatedWedding.coupleNames
+            });
 
             setFormData({
                 coupleNames: updatedWedding.coupleNames,

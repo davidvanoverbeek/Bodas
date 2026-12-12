@@ -41,4 +41,5 @@ export interface AuthContextValue {
     isAuthenticated: boolean;
     login: (credentials: LoginCredentials) => Promise<void>;
     logout: () => void;
+    updateWeddingData: (wedding: WeddingIdentity) => void;
 }

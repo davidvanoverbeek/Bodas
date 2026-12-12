@@ -27,6 +27,7 @@
   "actions": {
     "column": "Acties",
     "edit": "Bewerken",
+    "share": "Delen",
     "deactivate": "Deactiveren",
     "activate": "Opnieuw activeren",
     "delete": "Verwijderen",
@@ -36,6 +37,20 @@
     "statusError": "De status van de uitnodiging kon niet worden gewijzigd.",
     "deleteError": "De uitnodiging kon niet worden verwijderd.",
     "notFound": "De uitnodiging bestaat niet meer of is verwijderd."
+  },
+  "share": {
+    "eyebrow": "UITNODIGING DELEN",
+    "title": "Jullie persoonlijke link",
+    "confirmRegenerate": "Je gaat een nieuwe link maken voor {{name}}. De oude link werkt daarna niet meer. Wil je doorgaan?",
+    "warning": "Belangrijk: de vorige link is ongeldig geworden. Gebruik alleen deze nieuwe link om de uitnodiging te delen.",
+    "linkLabel": "Persoonlijke uitnodigingslink",
+    "copy": "Link kopiëren",
+    "copied": "Link gekopieerd",
+    "copyError": "De link kon niet worden gekopieerd.",
+    "whatsapp": "Delen via WhatsApp",
+    "generateError": "Er kon geen nieuwe link worden aangemaakt.",
+    "inactiveTooltip": "Activeer de uitnodiging voordat je deze deelt.",
+    "whatsappMessage": "Hallo {{name}}! We nodigen jullie van harte uit voor onze bruiloft. Bekijk jullie uitnodiging en bevestig jullie aanwezigheid via deze link: {{url}}"
   },
   "editModal": {
     "title": "Uitnodiging bewerken",
@@ -63,8 +78,8 @@
     "copied": "Link gekopieerd",
     "copyError": "De link kon niet worden gekopieerd.",
     "whatsapp": "Delen via WhatsApp",
-    "tokenWarning": "Bewaar deze link goed. Hij is uniek en kan later niet opnieuw vanuit het beheerpaneel worden opgevraagd.",
+    "tokenWarning": "Bewaar deze link goed. Als je hem kwijtraakt, kun je vanuit het beheerpaneel een nieuwe aanmaken. De oude link werkt dan niet meer.",
     "createError": "De uitnodiging kon niet worden aangemaakt."
   },
-  "whatsappMessage": "Hallo! Hier is jullie uitnodiging voor onze bruiloft. Bevestig jullie aanwezigheid via deze link: {{url}}"
+  "whatsappMessage": "Hallo {{name}}! Hier is jullie uitnodiging voor onze bruiloft. Bevestig jullie aanwezigheid via deze link: {{url}}"
 }
