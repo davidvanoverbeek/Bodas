@@ -6,20 +6,21 @@ import {
 } from "../controllers/rsvp.controller.js";
 
 import {
-    publicInvitationRateLimiter
+    publicInvitationReadRateLimiter,
+    publicInvitationSubmitRateLimiter
 } from "../middlewares/public-rate-limit.middleware.js";
 
 const router = Router();
 
 router.get(
     "/:token",
-    publicInvitationRateLimiter,
+    publicInvitationReadRateLimiter,
     getPublicInvitationController
 );
 
 router.post(
     "/:token/rsvp",
-    publicInvitationRateLimiter,
+    publicInvitationSubmitRateLimiter,
     submitRsvpController
 );
 

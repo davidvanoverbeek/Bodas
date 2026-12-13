@@ -250,8 +250,6 @@ export default function PublicInvitationPage() {
 
             setSuccess(true);
 
-            await loadInvitation();
-
         } catch (error) {
 
             if (axios.isAxiosError(error)) {
