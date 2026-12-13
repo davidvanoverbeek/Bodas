@@ -22,24 +22,33 @@ enum RSVPStatus {
 // ======================================
 
 model Wedding {
-  id          String    @id @default(uuid()) @db.Uuid
-
-  slug        String    @unique
-
+  id          String   @id @default(uuid()) @db.Uuid
+  slug        String   @unique
   coupleNames String
-
   weddingDate DateTime?
-
   venueName   String?
-
   venueAddress String?
 
-  createdAt   DateTime  @default(now())
+  // Ceremonia
+  ceremonyDate        DateTime?
+  ceremonyTime        String?
+  ceremonyVenueName   String?
+  ceremonyVenueAddress String?
 
-  updatedAt   DateTime  @updatedAt
+  // Celebración
+  receptionDate        DateTime?
+  receptionTime        String?
+  receptionVenueName   String?
+  receptionVenueAddress String?
+
+  // Configuración de la invitación
+  rsvpDeadline     DateTime?
+  invitationMessage String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   admins      Admin[]
-
   invitations Invitation[]
 }
 

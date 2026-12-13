@@ -61,5 +61,27 @@
     "children": "Niños",
     "dietaryTitle": "Alergias e intolerancias",
     "dietaryDescription": "Resumen de las necesidades alimentarias comunicadas por los invitados.",
-    "noDietaryRequirements": "Todavía no se han comunicado alergias o intolerancias."
+    "noDietaryRequirements": "Todavía no se han comunicado alergias o intolerancias.",
+    "weddingCoupleSection": "Datos de la pareja",
+    "weddingCoupleDescription": "Los nombres que aparecerán en vuestra invitación.",
+    "ceremonySection": "Ceremonia",
+    "ceremonyDescription": "Información del lugar donde tendrá lugar la ceremonia.",
+    "ceremonyDate": "Fecha de la ceremonia",
+    "ceremonyTime": "Hora de la ceremonia",
+    "ceremonyVenueName": "Lugar de la ceremonia",
+    "ceremonyVenueAddress": "Dirección de la ceremonia",
+    "receptionSection": "Celebración",
+    "receptionDescription": "Información del lugar donde continuará la celebración.",
+    "receptionDate": "Fecha de la celebración",
+    "receptionTime": "Hora de la celebración",
+    "receptionVenueName": "Lugar de la celebración",
+    "receptionVenueAddress": "Dirección de la celebración",
+    "rsvpSettingsSection": "Confirmación de asistencia",
+    "rsvpSettingsDescription": "Establece hasta qué día podrán confirmar los invitados.",
+    "rsvpDeadline": "Fecha límite para confirmar",
+    "invitationMessageSection": "Mensaje de la invitación",
+    "invitationMessageDescription": "Un mensaje especial que acompañará a la invitación.",
+    "invitationMessage": "Mensaje personalizado",
+    "invitationMessagePlaceholder": "Nos hace mucha ilusión compartir este día tan especial con vosotros..."
 }
+

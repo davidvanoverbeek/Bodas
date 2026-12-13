@@ -31,6 +31,16 @@ export type WeddingMinAggregateOutputType = {
   weddingDate: Date | null
   venueName: string | null
   venueAddress: string | null
+  ceremonyDate: Date | null
+  ceremonyTime: string | null
+  ceremonyVenueName: string | null
+  ceremonyVenueAddress: string | null
+  receptionDate: Date | null
+  receptionTime: string | null
+  receptionVenueName: string | null
+  receptionVenueAddress: string | null
+  rsvpDeadline: Date | null
+  invitationMessage: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -42,6 +52,16 @@ export type WeddingMaxAggregateOutputType = {
   weddingDate: Date | null
   venueName: string | null
   venueAddress: string | null
+  ceremonyDate: Date | null
+  ceremonyTime: string | null
+  ceremonyVenueName: string | null
+  ceremonyVenueAddress: string | null
+  receptionDate: Date | null
+  receptionTime: string | null
+  receptionVenueName: string | null
+  receptionVenueAddress: string | null
+  rsvpDeadline: Date | null
+  invitationMessage: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +73,16 @@ export type WeddingCountAggregateOutputType = {
   weddingDate: number
   venueName: number
   venueAddress: number
+  ceremonyDate: number
+  ceremonyTime: number
+  ceremonyVenueName: number
+  ceremonyVenueAddress: number
+  receptionDate: number
+  receptionTime: number
+  receptionVenueName: number
+  receptionVenueAddress: number
+  rsvpDeadline: number
+  invitationMessage: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +96,16 @@ export type WeddingMinAggregateInputType = {
   weddingDate?: true
   venueName?: true
   venueAddress?: true
+  ceremonyDate?: true
+  ceremonyTime?: true
+  ceremonyVenueName?: true
+  ceremonyVenueAddress?: true
+  receptionDate?: true
+  receptionTime?: true
+  receptionVenueName?: true
+  receptionVenueAddress?: true
+  rsvpDeadline?: true
+  invitationMessage?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +117,16 @@ export type WeddingMaxAggregateInputType = {
   weddingDate?: true
   venueName?: true
   venueAddress?: true
+  ceremonyDate?: true
+  ceremonyTime?: true
+  ceremonyVenueName?: true
+  ceremonyVenueAddress?: true
+  receptionDate?: true
+  receptionTime?: true
+  receptionVenueName?: true
+  receptionVenueAddress?: true
+  rsvpDeadline?: true
+  invitationMessage?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +138,16 @@ export type WeddingCountAggregateInputType = {
   weddingDate?: true
   venueName?: true
   venueAddress?: true
+  ceremonyDate?: true
+  ceremonyTime?: true
+  ceremonyVenueName?: true
+  ceremonyVenueAddress?: true
+  receptionDate?: true
+  receptionTime?: true
+  receptionVenueName?: true
+  receptionVenueAddress?: true
+  rsvpDeadline?: true
+  invitationMessage?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,6 +232,16 @@ export type WeddingGroupByOutputType = {
   weddingDate: Date | null
   venueName: string | null
   venueAddress: string | null
+  ceremonyDate: Date | null
+  ceremonyTime: string | null
+  ceremonyVenueName: string | null
+  ceremonyVenueAddress: string | null
+  receptionDate: Date | null
+  receptionTime: string | null
+  receptionVenueName: string | null
+  receptionVenueAddress: string | null
+  rsvpDeadline: Date | null
+  invitationMessage: string | null
   createdAt: Date
   updatedAt: Date
   _count: WeddingCountAggregateOutputType | null
@@ -204,6 +274,16 @@ export type WeddingWhereInput = {
   weddingDate?: Prisma.DateTimeNullableFilter<"Wedding"> | Date | string | null
   venueName?: Prisma.StringNullableFilter<"Wedding"> | string | null
   venueAddress?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  ceremonyDate?: Prisma.DateTimeNullableFilter<"Wedding"> | Date | string | null
+  ceremonyTime?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  ceremonyVenueName?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  ceremonyVenueAddress?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  receptionDate?: Prisma.DateTimeNullableFilter<"Wedding"> | Date | string | null
+  receptionTime?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  receptionVenueName?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  receptionVenueAddress?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  rsvpDeadline?: Prisma.DateTimeNullableFilter<"Wedding"> | Date | string | null
+  invitationMessage?: Prisma.StringNullableFilter<"Wedding"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Wedding"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Wedding"> | Date | string
   admins?: Prisma.AdminListRelationFilter
@@ -217,6 +297,16 @@ export type WeddingOrderByWithRelationInput = {
   weddingDate?: Prisma.SortOrderInput | Prisma.SortOrder
   venueName?: Prisma.SortOrderInput | Prisma.SortOrder
   venueAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  ceremonyDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  ceremonyTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  ceremonyVenueName?: Prisma.SortOrderInput | Prisma.SortOrder
+  ceremonyVenueAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  receptionDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  receptionTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  receptionVenueName?: Prisma.SortOrderInput | Prisma.SortOrder
+  receptionVenueAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  rsvpDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  invitationMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   admins?: Prisma.AdminOrderByRelationAggregateInput
@@ -233,6 +323,16 @@ export type WeddingWhereUniqueInput = Prisma.AtLeast<{
   weddingDate?: Prisma.DateTimeNullableFilter<"Wedding"> | Date | string | null
   venueName?: Prisma.StringNullableFilter<"Wedding"> | string | null
   venueAddress?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  ceremonyDate?: Prisma.DateTimeNullableFilter<"Wedding"> | Date | string | null
+  ceremonyTime?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  ceremonyVenueName?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  ceremonyVenueAddress?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  receptionDate?: Prisma.DateTimeNullableFilter<"Wedding"> | Date | string | null
+  receptionTime?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  receptionVenueName?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  receptionVenueAddress?: Prisma.StringNullableFilter<"Wedding"> | string | null
+  rsvpDeadline?: Prisma.DateTimeNullableFilter<"Wedding"> | Date | string | null
+  invitationMessage?: Prisma.StringNullableFilter<"Wedding"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Wedding"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Wedding"> | Date | string
   admins?: Prisma.AdminListRelationFilter
@@ -246,6 +346,16 @@ export type WeddingOrderByWithAggregationInput = {
   weddingDate?: Prisma.SortOrderInput | Prisma.SortOrder
   venueName?: Prisma.SortOrderInput | Prisma.SortOrder
   venueAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  ceremonyDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  ceremonyTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  ceremonyVenueName?: Prisma.SortOrderInput | Prisma.SortOrder
+  ceremonyVenueAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  receptionDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  receptionTime?: Prisma.SortOrderInput | Prisma.SortOrder
+  receptionVenueName?: Prisma.SortOrderInput | Prisma.SortOrder
+  receptionVenueAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  rsvpDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  invitationMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.WeddingCountOrderByAggregateInput
@@ -263,6 +373,16 @@ export type WeddingScalarWhereWithAggregatesInput = {
   weddingDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Wedding"> | Date | string | null
   venueName?: Prisma.StringNullableWithAggregatesFilter<"Wedding"> | string | null
   venueAddress?: Prisma.StringNullableWithAggregatesFilter<"Wedding"> | string | null
+  ceremonyDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Wedding"> | Date | string | null
+  ceremonyTime?: Prisma.StringNullableWithAggregatesFilter<"Wedding"> | string | null
+  ceremonyVenueName?: Prisma.StringNullableWithAggregatesFilter<"Wedding"> | string | null
+  ceremonyVenueAddress?: Prisma.StringNullableWithAggregatesFilter<"Wedding"> | string | null
+  receptionDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Wedding"> | Date | string | null
+  receptionTime?: Prisma.StringNullableWithAggregatesFilter<"Wedding"> | string | null
+  receptionVenueName?: Prisma.StringNullableWithAggregatesFilter<"Wedding"> | string | null
+  receptionVenueAddress?: Prisma.StringNullableWithAggregatesFilter<"Wedding"> | string | null
+  rsvpDeadline?: Prisma.DateTimeNullableWithAggregatesFilter<"Wedding"> | Date | string | null
+  invitationMessage?: Prisma.StringNullableWithAggregatesFilter<"Wedding"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Wedding"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Wedding"> | Date | string
 }
@@ -274,6 +394,16 @@ export type WeddingCreateInput = {
   weddingDate?: Date | string | null
   venueName?: string | null
   venueAddress?: string | null
+  ceremonyDate?: Date | string | null
+  ceremonyTime?: string | null
+  ceremonyVenueName?: string | null
+  ceremonyVenueAddress?: string | null
+  receptionDate?: Date | string | null
+  receptionTime?: string | null
+  receptionVenueName?: string | null
+  receptionVenueAddress?: string | null
+  rsvpDeadline?: Date | string | null
+  invitationMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   admins?: Prisma.AdminCreateNestedManyWithoutWeddingInput
@@ -287,6 +417,16 @@ export type WeddingUncheckedCreateInput = {
   weddingDate?: Date | string | null
   venueName?: string | null
   venueAddress?: string | null
+  ceremonyDate?: Date | string | null
+  ceremonyTime?: string | null
+  ceremonyVenueName?: string | null
+  ceremonyVenueAddress?: string | null
+  receptionDate?: Date | string | null
+  receptionTime?: string | null
+  receptionVenueName?: string | null
+  receptionVenueAddress?: string | null
+  rsvpDeadline?: Date | string | null
+  invitationMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   admins?: Prisma.AdminUncheckedCreateNestedManyWithoutWeddingInput
@@ -300,6 +440,16 @@ export type WeddingUpdateInput = {
   weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ceremonyTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receptionTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rsvpDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitationMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   admins?: Prisma.AdminUpdateManyWithoutWeddingNestedInput
@@ -313,6 +463,16 @@ export type WeddingUncheckedUpdateInput = {
   weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ceremonyTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receptionTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rsvpDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitationMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   admins?: Prisma.AdminUncheckedUpdateManyWithoutWeddingNestedInput
@@ -326,6 +486,16 @@ export type WeddingCreateManyInput = {
   weddingDate?: Date | string | null
   venueName?: string | null
   venueAddress?: string | null
+  ceremonyDate?: Date | string | null
+  ceremonyTime?: string | null
+  ceremonyVenueName?: string | null
+  ceremonyVenueAddress?: string | null
+  receptionDate?: Date | string | null
+  receptionTime?: string | null
+  receptionVenueName?: string | null
+  receptionVenueAddress?: string | null
+  rsvpDeadline?: Date | string | null
+  invitationMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -337,6 +507,16 @@ export type WeddingUpdateManyMutationInput = {
   weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ceremonyTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receptionTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rsvpDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitationMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -348,6 +528,16 @@ export type WeddingUncheckedUpdateManyInput = {
   weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ceremonyTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receptionTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rsvpDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitationMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -359,6 +549,16 @@ export type WeddingCountOrderByAggregateInput = {
   weddingDate?: Prisma.SortOrder
   venueName?: Prisma.SortOrder
   venueAddress?: Prisma.SortOrder
+  ceremonyDate?: Prisma.SortOrder
+  ceremonyTime?: Prisma.SortOrder
+  ceremonyVenueName?: Prisma.SortOrder
+  ceremonyVenueAddress?: Prisma.SortOrder
+  receptionDate?: Prisma.SortOrder
+  receptionTime?: Prisma.SortOrder
+  receptionVenueName?: Prisma.SortOrder
+  receptionVenueAddress?: Prisma.SortOrder
+  rsvpDeadline?: Prisma.SortOrder
+  invitationMessage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -370,6 +570,16 @@ export type WeddingMaxOrderByAggregateInput = {
   weddingDate?: Prisma.SortOrder
   venueName?: Prisma.SortOrder
   venueAddress?: Prisma.SortOrder
+  ceremonyDate?: Prisma.SortOrder
+  ceremonyTime?: Prisma.SortOrder
+  ceremonyVenueName?: Prisma.SortOrder
+  ceremonyVenueAddress?: Prisma.SortOrder
+  receptionDate?: Prisma.SortOrder
+  receptionTime?: Prisma.SortOrder
+  receptionVenueName?: Prisma.SortOrder
+  receptionVenueAddress?: Prisma.SortOrder
+  rsvpDeadline?: Prisma.SortOrder
+  invitationMessage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -381,6 +591,16 @@ export type WeddingMinOrderByAggregateInput = {
   weddingDate?: Prisma.SortOrder
   venueName?: Prisma.SortOrder
   venueAddress?: Prisma.SortOrder
+  ceremonyDate?: Prisma.SortOrder
+  ceremonyTime?: Prisma.SortOrder
+  ceremonyVenueName?: Prisma.SortOrder
+  ceremonyVenueAddress?: Prisma.SortOrder
+  receptionDate?: Prisma.SortOrder
+  receptionTime?: Prisma.SortOrder
+  receptionVenueName?: Prisma.SortOrder
+  receptionVenueAddress?: Prisma.SortOrder
+  rsvpDeadline?: Prisma.SortOrder
+  invitationMessage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -441,6 +661,16 @@ export type WeddingCreateWithoutAdminsInput = {
   weddingDate?: Date | string | null
   venueName?: string | null
   venueAddress?: string | null
+  ceremonyDate?: Date | string | null
+  ceremonyTime?: string | null
+  ceremonyVenueName?: string | null
+  ceremonyVenueAddress?: string | null
+  receptionDate?: Date | string | null
+  receptionTime?: string | null
+  receptionVenueName?: string | null
+  receptionVenueAddress?: string | null
+  rsvpDeadline?: Date | string | null
+  invitationMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   invitations?: Prisma.InvitationCreateNestedManyWithoutWeddingInput
@@ -453,6 +683,16 @@ export type WeddingUncheckedCreateWithoutAdminsInput = {
   weddingDate?: Date | string | null
   venueName?: string | null
   venueAddress?: string | null
+  ceremonyDate?: Date | string | null
+  ceremonyTime?: string | null
+  ceremonyVenueName?: string | null
+  ceremonyVenueAddress?: string | null
+  receptionDate?: Date | string | null
+  receptionTime?: string | null
+  receptionVenueName?: string | null
+  receptionVenueAddress?: string | null
+  rsvpDeadline?: Date | string | null
+  invitationMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutWeddingInput
@@ -481,6 +721,16 @@ export type WeddingUpdateWithoutAdminsInput = {
   weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ceremonyTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receptionTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rsvpDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitationMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invitations?: Prisma.InvitationUpdateManyWithoutWeddingNestedInput
@@ -493,6 +743,16 @@ export type WeddingUncheckedUpdateWithoutAdminsInput = {
   weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ceremonyTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receptionTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rsvpDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitationMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutWeddingNestedInput
@@ -505,6 +765,16 @@ export type WeddingCreateWithoutInvitationsInput = {
   weddingDate?: Date | string | null
   venueName?: string | null
   venueAddress?: string | null
+  ceremonyDate?: Date | string | null
+  ceremonyTime?: string | null
+  ceremonyVenueName?: string | null
+  ceremonyVenueAddress?: string | null
+  receptionDate?: Date | string | null
+  receptionTime?: string | null
+  receptionVenueName?: string | null
+  receptionVenueAddress?: string | null
+  rsvpDeadline?: Date | string | null
+  invitationMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   admins?: Prisma.AdminCreateNestedManyWithoutWeddingInput
@@ -517,6 +787,16 @@ export type WeddingUncheckedCreateWithoutInvitationsInput = {
   weddingDate?: Date | string | null
   venueName?: string | null
   venueAddress?: string | null
+  ceremonyDate?: Date | string | null
+  ceremonyTime?: string | null
+  ceremonyVenueName?: string | null
+  ceremonyVenueAddress?: string | null
+  receptionDate?: Date | string | null
+  receptionTime?: string | null
+  receptionVenueName?: string | null
+  receptionVenueAddress?: string | null
+  rsvpDeadline?: Date | string | null
+  invitationMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   admins?: Prisma.AdminUncheckedCreateNestedManyWithoutWeddingInput
@@ -545,6 +825,16 @@ export type WeddingUpdateWithoutInvitationsInput = {
   weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ceremonyTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receptionTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rsvpDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitationMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   admins?: Prisma.AdminUpdateManyWithoutWeddingNestedInput
@@ -557,6 +847,16 @@ export type WeddingUncheckedUpdateWithoutInvitationsInput = {
   weddingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   venueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   venueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ceremonyTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ceremonyVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receptionTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receptionVenueAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rsvpDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitationMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   admins?: Prisma.AdminUncheckedUpdateManyWithoutWeddingNestedInput
@@ -609,6 +909,16 @@ export type WeddingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   weddingDate?: boolean
   venueName?: boolean
   venueAddress?: boolean
+  ceremonyDate?: boolean
+  ceremonyTime?: boolean
+  ceremonyVenueName?: boolean
+  ceremonyVenueAddress?: boolean
+  receptionDate?: boolean
+  receptionTime?: boolean
+  receptionVenueName?: boolean
+  receptionVenueAddress?: boolean
+  rsvpDeadline?: boolean
+  invitationMessage?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   admins?: boolean | Prisma.Wedding$adminsArgs<ExtArgs>
@@ -623,6 +933,16 @@ export type WeddingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   weddingDate?: boolean
   venueName?: boolean
   venueAddress?: boolean
+  ceremonyDate?: boolean
+  ceremonyTime?: boolean
+  ceremonyVenueName?: boolean
+  ceremonyVenueAddress?: boolean
+  receptionDate?: boolean
+  receptionTime?: boolean
+  receptionVenueName?: boolean
+  receptionVenueAddress?: boolean
+  rsvpDeadline?: boolean
+  invitationMessage?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["wedding"]>
@@ -634,6 +954,16 @@ export type WeddingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   weddingDate?: boolean
   venueName?: boolean
   venueAddress?: boolean
+  ceremonyDate?: boolean
+  ceremonyTime?: boolean
+  ceremonyVenueName?: boolean
+  ceremonyVenueAddress?: boolean
+  receptionDate?: boolean
+  receptionTime?: boolean
+  receptionVenueName?: boolean
+  receptionVenueAddress?: boolean
+  rsvpDeadline?: boolean
+  invitationMessage?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["wedding"]>
@@ -645,11 +975,21 @@ export type WeddingSelectScalar = {
   weddingDate?: boolean
   venueName?: boolean
   venueAddress?: boolean
+  ceremonyDate?: boolean
+  ceremonyTime?: boolean
+  ceremonyVenueName?: boolean
+  ceremonyVenueAddress?: boolean
+  receptionDate?: boolean
+  receptionTime?: boolean
+  receptionVenueName?: boolean
+  receptionVenueAddress?: boolean
+  rsvpDeadline?: boolean
+  invitationMessage?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type WeddingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "coupleNames" | "weddingDate" | "venueName" | "venueAddress" | "createdAt" | "updatedAt", ExtArgs["result"]["wedding"]>
+export type WeddingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "coupleNames" | "weddingDate" | "venueName" | "venueAddress" | "ceremonyDate" | "ceremonyTime" | "ceremonyVenueName" | "ceremonyVenueAddress" | "receptionDate" | "receptionTime" | "receptionVenueName" | "receptionVenueAddress" | "rsvpDeadline" | "invitationMessage" | "createdAt" | "updatedAt", ExtArgs["result"]["wedding"]>
 export type WeddingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   admins?: boolean | Prisma.Wedding$adminsArgs<ExtArgs>
   invitations?: boolean | Prisma.Wedding$invitationsArgs<ExtArgs>
@@ -671,6 +1011,16 @@ export type $WeddingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     weddingDate: Date | null
     venueName: string | null
     venueAddress: string | null
+    ceremonyDate: Date | null
+    ceremonyTime: string | null
+    ceremonyVenueName: string | null
+    ceremonyVenueAddress: string | null
+    receptionDate: Date | null
+    receptionTime: string | null
+    receptionVenueName: string | null
+    receptionVenueAddress: string | null
+    rsvpDeadline: Date | null
+    invitationMessage: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["wedding"]>
@@ -1104,6 +1454,16 @@ export interface WeddingFieldRefs {
   readonly weddingDate: Prisma.FieldRef<"Wedding", 'DateTime'>
   readonly venueName: Prisma.FieldRef<"Wedding", 'String'>
   readonly venueAddress: Prisma.FieldRef<"Wedding", 'String'>
+  readonly ceremonyDate: Prisma.FieldRef<"Wedding", 'DateTime'>
+  readonly ceremonyTime: Prisma.FieldRef<"Wedding", 'String'>
+  readonly ceremonyVenueName: Prisma.FieldRef<"Wedding", 'String'>
+  readonly ceremonyVenueAddress: Prisma.FieldRef<"Wedding", 'String'>
+  readonly receptionDate: Prisma.FieldRef<"Wedding", 'DateTime'>
+  readonly receptionTime: Prisma.FieldRef<"Wedding", 'String'>
+  readonly receptionVenueName: Prisma.FieldRef<"Wedding", 'String'>
+  readonly receptionVenueAddress: Prisma.FieldRef<"Wedding", 'String'>
+  readonly rsvpDeadline: Prisma.FieldRef<"Wedding", 'DateTime'>
+  readonly invitationMessage: Prisma.FieldRef<"Wedding", 'String'>
   readonly createdAt: Prisma.FieldRef<"Wedding", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Wedding", 'DateTime'>
 }

@@ -60,5 +60,27 @@
     "children": "Kinderen",
     "dietaryTitle": "Allergieën en intoleranties",
     "dietaryDescription": "Overzicht van de voedingsbehoeften die door de gasten zijn doorgegeven.",
-    "noDietaryRequirements": "Er zijn nog geen allergieën of intoleranties doorgegeven."
+    "noDietaryRequirements": "Er zijn nog geen allergieën of intoleranties doorgegeven.",
+    "weddingCoupleSection": "Gegevens van het bruidspaar",
+    "weddingCoupleDescription": "De namen die op jullie uitnodiging verschijnen.",
+    "ceremonySection": "Ceremonie",
+    "ceremonyDescription": "Informatie over de locatie van de ceremonie.",
+    "ceremonyDate": "Datum van de ceremonie",
+    "ceremonyTime": "Tijd van de ceremonie",
+    "ceremonyVenueName": "Locatie van de ceremonie",
+    "ceremonyVenueAddress": "Adres van de ceremonie",
+    "receptionSection": "Feest",
+    "receptionDescription": "Informatie over de locatie van het feest.",
+    "receptionDate": "Datum van het feest",
+    "receptionTime": "Tijd van het feest",
+    "receptionVenueName": "Locatie van het feest",
+    "receptionVenueAddress": "Adres van het feest",
+    "rsvpSettingsSection": "Aanwezigheid bevestigen",
+    "rsvpSettingsDescription": "Stel de uiterste datum in waarop gasten kunnen reageren.",
+    "rsvpDeadline": "Uiterste datum voor bevestiging",
+    "invitationMessageSection": "Bericht op de uitnodiging",
+    "invitationMessageDescription": "Een persoonlijk bericht voor jullie gasten.",
+    "invitationMessage": "Persoonlijk bericht",
+    "invitationMessagePlaceholder": "We kijken ernaar uit om deze bijzondere dag samen met jullie te vieren..."
 }
+

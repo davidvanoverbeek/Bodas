@@ -81,6 +81,16 @@ export const WeddingScalarFieldEnum = {
   weddingDate: 'weddingDate',
   venueName: 'venueName',
   venueAddress: 'venueAddress',
+  ceremonyDate: 'ceremonyDate',
+  ceremonyTime: 'ceremonyTime',
+  ceremonyVenueName: 'ceremonyVenueName',
+  ceremonyVenueAddress: 'ceremonyVenueAddress',
+  receptionDate: 'receptionDate',
+  receptionTime: 'receptionTime',
+  receptionVenueName: 'receptionVenueName',
+  receptionVenueAddress: 'receptionVenueAddress',
+  rsvpDeadline: 'rsvpDeadline',
+  invitationMessage: 'invitationMessage',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

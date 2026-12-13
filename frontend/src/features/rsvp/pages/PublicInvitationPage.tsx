@@ -60,7 +60,7 @@ export default function PublicInvitationPage() {
     // =============================================
 
     const loadInvitation = useCallback(async () => {
-
+        
         if (!token) {
             setError(t("notFound"));
             setLoading(false);
@@ -75,7 +75,9 @@ export default function PublicInvitationPage() {
             const data = await getPublicInvitation(token);
 
             // El idioma de la invitación determina el idioma público.
-            await i18n.changeLanguage(data.language);
+            if (i18n.resolvedLanguage !== data.language) {
+                await i18n.changeLanguage(data.language);
+            }
 
             setInvitation(data);
 
@@ -120,7 +122,7 @@ export default function PublicInvitationPage() {
             setLoading(false);
         }
 
-    }, [token, t, i18n]);
+    }, [token, i18n]);
 
 
     useEffect(() => {
