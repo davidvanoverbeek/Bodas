@@ -123,59 +123,107 @@ function EventSection({
 
 function WeddingOrnament() {
     return (
-        <div
-            className="my-8 flex items-center justify-center"
-            aria-hidden="true"
-        >
+        <div className="wedding-ornament">
             <svg
-                viewBox="0 0 360 100"
-                className="w-full max-w-[340px]"
-                fill="none"
+                viewBox="0 0 520 190"
                 xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Alianzas rodeadas de ramas florales"
             >
+                <defs>
+                    <g id="ornament-leaf">
+                        <path
+                            d="M0 0 C-13 -13 -12 -27 0 -35 C12 -25 13 -12 0 0Z"
+                            fill="#BFA8C2"
+                            stroke="#806B91"
+                            strokeWidth="1"
+                        />
+                        <path
+                            d="M0 0 L0 -29"
+                            fill="none"
+                            stroke="#806B91"
+                            strokeWidth="0.8"
+                        />
+                    </g>
+
+                    <g id="ornament-flower">
+                        <circle cx="0" cy="-7" r="4" fill="#BFA8C2" />
+                        <circle cx="7" cy="0" r="4" fill="#BFA8C2" />
+                        <circle cx="0" cy="7" r="4" fill="#BFA8C2" />
+                        <circle cx="-7" cy="0" r="4" fill="#BFA8C2" />
+                        <circle cx="0" cy="0" r="3" fill="#B9A17B" />
+                    </g>
+                </defs>
+
+                {/* Rama izquierda */}
                 <g
-                    stroke="#92719a"
+                    fill="none"
+                    stroke="#806B91"
                     strokeWidth="1.5"
                     strokeLinecap="round"
                 >
-                    <path d="M12 52 C55 48 78 30 116 49" />
-                    <path d="M348 52 C305 48 282 30 244 49" />
-
-                    <path d="M48 48 C39 35 29 32 19 29" />
-                    <path d="M65 43 C58 29 49 23 39 19" />
-                    <path d="M82 39 C78 26 70 17 61 12" />
-                    <path d="M98 42 C96 30 91 23 83 17" />
-
-                    <path d="M312 48 C321 35 331 32 341 29" />
-                    <path d="M295 43 C302 29 311 23 321 19" />
-                    <path d="M278 39 C282 26 290 17 299 12" />
-                    <path d="M262 42 C264 30 269 23 277 17" />
-
-                    <path d="M25 29 l-7 -8 M39 19 l-2 -10 M61 12 l-1 -9" />
-                    <path d="M335 29 l7 -8 M321 19 l2 -10 M299 12 l1 -9" />
+                    <path d="M35 119 C78 94 119 89 158 104 C177 111 190 120 207 126" />
+                    <path d="M64 106 C74 87 76 72 69 57" />
+                    <path d="M94 96 C105 77 106 61 98 46" />
+                    <path d="M126 94 C137 78 139 65 134 53" />
+                    <path d="M157 104 C167 89 170 77 166 66" />
                 </g>
 
-                <g fill="#b29ab5">
-                    <ellipse cx="22" cy="27" rx="4" ry="8" transform="rotate(-45 22 27)" />
-                    <ellipse cx="39" cy="19" rx="4" ry="8" transform="rotate(-35 39 19)" />
-                    <ellipse cx="61" cy="12" rx="4" ry="8" transform="rotate(-25 61 12)" />
-                    <ellipse cx="83" cy="17" rx="4" ry="8" transform="rotate(-25 83 17)" />
+                <use href="#ornament-leaf" transform="translate(69 66) rotate(-35)" />
+                <use href="#ornament-leaf" transform="translate(98 55) rotate(-35)" />
+                <use href="#ornament-leaf" transform="translate(134 61) rotate(-25)" />
+                <use href="#ornament-leaf" transform="translate(166 74) rotate(-25)" />
+                <use href="#ornament-leaf" transform="translate(83 98) rotate(55) scale(.8)" />
+                <use href="#ornament-leaf" transform="translate(119 94) rotate(55) scale(.8)" />
+                <use href="#ornament-leaf" transform="translate(151 105) rotate(60) scale(.75)" />
 
-                    <ellipse cx="338" cy="27" rx="4" ry="8" transform="rotate(45 338 27)" />
-                    <ellipse cx="321" cy="19" rx="4" ry="8" transform="rotate(35 321 19)" />
-                    <ellipse cx="299" cy="12" rx="4" ry="8" transform="rotate(25 299 12)" />
-                    <ellipse cx="277" cy="17" rx="4" ry="8" transform="rotate(25 277 17)" />
+                <use href="#ornament-flower" transform="translate(53 82) scale(.8)" />
+                <use href="#ornament-flower" transform="translate(144 73) scale(.65)" />
+
+                {/* Rama derecha, reflejada */}
+                <g transform="translate(520 0) scale(-1 1)">
+                    <g
+                        fill="none"
+                        stroke="#806B91"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                    >
+                        <path d="M35 119 C78 94 119 89 158 104 C177 111 190 120 207 126" />
+                        <path d="M64 106 C74 87 76 72 69 57" />
+                        <path d="M94 96 C105 77 106 61 98 46" />
+                        <path d="M126 94 C137 78 139 65 134 53" />
+                        <path d="M157 104 C167 89 170 77 166 66" />
+                    </g>
+
+                    <use href="#ornament-leaf" transform="translate(69 66) rotate(-35)" />
+                    <use href="#ornament-leaf" transform="translate(98 55) rotate(-35)" />
+                    <use href="#ornament-leaf" transform="translate(134 61) rotate(-25)" />
+                    <use href="#ornament-leaf" transform="translate(166 74) rotate(-25)" />
+                    <use href="#ornament-leaf" transform="translate(83 98) rotate(55) scale(.8)" />
+                    <use href="#ornament-leaf" transform="translate(119 94) rotate(55) scale(.8)" />
+                    <use href="#ornament-leaf" transform="translate(151 105) rotate(60) scale(.75)" />
+
+                    <use href="#ornament-flower" transform="translate(53 82) scale(.8)" />
+                    <use href="#ornament-flower" transform="translate(144 73) scale(.65)" />
                 </g>
 
-                <g stroke="#b28b66" strokeWidth="3" fill="none">
-                    <ellipse cx="164" cy="53" rx="25" ry="32" transform="rotate(-25 164 53)" />
-                    <ellipse cx="192" cy="53" rx="25" ry="32" transform="rotate(25 192 53)" />
+                {/* Alianzas centrales */}
+                <g
+                    fill="none"
+                    stroke="#B9A17B"
+                    strokeWidth="3"
+                >
+                    <circle cx="246" cy="101" r="32" />
+                    <circle cx="274" cy="101" r="32" />
                 </g>
 
-                <g stroke="#d4b68f" strokeWidth="1.5" fill="none">
-                    <path d="M144 32 Q164 16 180 38" />
-                    <path d="M176 34 Q195 15 212 36" />
-                </g>
+                {/* Pequeño detalle central */}
+                <path
+                    d="M260 64 L260 54 M255 59 L265 59"
+                    stroke="#B9A17B"
+                    strokeWidth="1"
+                    strokeLinecap="round"
+                />
             </svg>
         </div>
     );
@@ -440,7 +488,14 @@ export default function PublicInvitationPage() {
                         <DecorativeDivider />
 
                         <h1 className="invitation-couple-names">
-                            {wedding.coupleNames}
+                            {wedding.coupleNames.split("&").map((name, index) => (
+                                <span key={index} className="couple-name">
+                                    {index > 0 && (
+                                        <span className="couple-ampersand">&</span>
+                                    )}
+                                    {name.trim()}
+                                </span>
+                            ))}
                         </h1>
 
                         <p className="mt-10 font-serif text-base leading-relaxed tracking-[0.08em] text-[#56335e] sm:text-lg">

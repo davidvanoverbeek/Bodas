@@ -445,87 +445,388 @@ a {
 }
 
 /* =========================================
-   11.  INVITACIÓN DE BODA
+   11.  INVITACIÓN DE BODA - DISEÑO ELEGANTE
 ========================================= */
 
 .invitation-paper {
     position: relative;
-    padding: 10px;
+    padding: 12px;
     background:
         radial-gradient(
-            ellipse at 20% 20%,
-            rgba(255, 255, 255, 0.65),
-            transparent 55%
+            ellipse at 50% 0%,
+            rgba(255,255,255,0.9),
+            transparent 65%
         ),
         linear-gradient(
-            135deg,
-            #fdf8f2 0%,
-            #f8f0e9 50%,
-            #fdf8f2 100%
+            145deg,
+            #fffdf9 0%,
+            #f8f2eb 50%,
+            #fffdf9 100%
         );
+
     box-shadow:
-        0 15px 45px rgba(67, 45, 68, 0.12),
-        0 2px 8px rgba(67, 45, 68, 0.06);
+        0 18px 55px rgba(75, 52, 77, 0.13),
+        0 3px 12px rgba(75, 52, 77, 0.06);
 }
 
 .invitation-inner-border {
+    position: relative;
     min-height: 100%;
+    padding: 0 20px 35px;
+
     border: 1px solid #a88ba9;
+
     outline: 1px solid rgba(168, 139, 169, 0.35);
     outline-offset: 4px;
-    padding: 0 18px 24px;
 }
+
+/* Esquinas decorativas */
+
+.invitation-inner-border::before,
+.invitation-inner-border::after {
+    content: "❧";
+    position: absolute;
+    color: #a88ba9;
+    font-size: 30px;
+    line-height: 1;
+    opacity: 0.8;
+}
+
+.invitation-inner-border::before {
+    top: 12px;
+    left: 12px;
+}
+
+.invitation-inner-border::after {
+    right: 12px;
+    bottom: 12px;
+    transform: rotate(180deg);
+}
+
+/* Nombres de la pareja */
 
 .invitation-couple-names {
     max-width: 100%;
-    margin: 20px auto 0;
+    margin: 22px auto 0;
+
     color: #56335e;
+
     font-family: "Great Vibes", cursive;
-    font-size: clamp(3.8rem, 11vw, 6.5rem);
+    font-size: clamp(4rem, 11vw, 6.8rem);
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.25;
+
     overflow-wrap: anywhere;
+    text-align: center;
 }
 
+/* Cabeceras */
+
+.invitation-inner-border h3 {
+    font-family: "Cormorant Garamond", serif;
+}
+
+/* Separadores */
+
+.invitation-inner-border .my-8 {
+    opacity: 0.9;
+}
+
+/* Bloques de ceremonia y celebración */
+
+.invitation-inner-border section {
+    position: relative;
+}
+
+.invitation-inner-border section p {
+    line-height: 1.7;
+}
+
+/* Nombre del invitado */
+
+.invitation-inner-border header h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+/* Mensaje */
+
+.invitation-inner-border header > p {
+    font-family: "Cormorant Garamond", serif;
+}
+
+/* Fecha límite */
+
+.invitation-inner-border .rounded-xl {
+    background: rgba(255,255,255,0.35);
+}
+
+/* Formulario */
+
 .invitation-rsvp {
-    padding: 10px;
-    background: #f9f3ef;
-    box-shadow: 0 12px 35px rgba(67, 45, 68, 0.08);
+    padding: 12px;
+    background: #f8f0eb;
+
+    box-shadow:
+        0 12px 35px rgba(67, 45, 68, 0.09);
 }
 
 .invitation-rsvp-inner {
-    border: 1px solid #d6c3d6;
-    padding: 28px 20px;
-    background: rgba(255, 253, 250, 0.75);
+    border: 1px solid #c9b3ca;
+    padding: 30px 20px;
+
+    background: #fffdf9;
 }
 
+.invitation-rsvp input,
+.invitation-rsvp textarea {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+}
+
+/* Móviles */
+
 @media (min-width: 640px) {
+
     .invitation-inner-border {
-        padding-left: 42px;
-        padding-right: 42px;
-        padding-bottom: 35px;
+        padding-left: 45px;
+        padding-right: 45px;
+        padding-bottom: 45px;
     }
 
     .invitation-rsvp-inner {
-        padding: 40px;
+        padding: 45px;
     }
+
 }
 
 @media (max-width: 380px) {
+
+    .invitation-paper {
+        padding: 8px;
+    }
+
     .invitation-inner-border {
-        padding-left: 10px;
-        padding-right: 10px;
+        padding-left: 12px;
+        padding-right: 12px;
     }
 
     .invitation-couple-names {
-        font-size: 3.4rem;
+        font-size: 3.5rem;
+    }
+
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .invitation-paper *,
+    .invitation-rsvp * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* Ilustración botánica de las alianzas */
+.wedding-ornament {
+    width: min(100%, 440px);
+    margin: 30px auto 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wedding-ornament svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 480px) {
+    .wedding-ornament {
+        width: 100%;
+        max-width: 340px;
+        margin: 24px auto 32px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .invitation-rsvp *,
-    .invitation-paper * {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+    .wedding-ornament {
+        animation: none;
     }
+}
+
+/* Adornos elegantes en las cuatro esquinas */
+.invitation-inner-border {
+    background:
+        linear-gradient(#806B91, #806B91) left top / 24px 1px no-repeat,
+        linear-gradient(#806B91, #806B91) left top / 1px 24px no-repeat,
+
+        linear-gradient(#806B91, #806B91) right top / 24px 1px no-repeat,
+        linear-gradient(#806B91, #806B91) right top / 1px 24px no-repeat,
+
+        linear-gradient(#806B91, #806B91) left bottom / 24px 1px no-repeat,
+        linear-gradient(#806B91, #806B91) left bottom / 1px 24px no-repeat,
+
+        linear-gradient(#806B91, #806B91) right bottom / 24px 1px no-repeat,
+        linear-gradient(#806B91, #806B91) right bottom / 1px 24px no-repeat;
+}
+
+/* Eliminamos los antiguos símbolos decorativos */
+.invitation-inner-border::before,
+.invitation-inner-border::after {
+    content: none !important;
+}
+
+/* =========================================
+   FORMULARIO RSVP - ESTILO PAPELERÍA
+========================================= */
+
+.invitation-rsvp {
+    max-width: 680px;
+    margin: 48px auto 30px;
+    padding: 42px 38px;
+    background: #FFFDFA;
+    border: 1px solid #D8CBD8;
+    box-shadow: 0 12px 35px rgba(80, 60, 80, 0.07);
+    text-align: center;
+    position: relative;
+}
+
+/* Línea decorativa interior */
+.invitation-rsvp::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(128, 107, 145, 0.25);
+    pointer-events: none;
+}
+
+.invitation-rsvp h2 {
+    color: #594568;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 14px 0 16px;
+}
+
+.invitation-rsvp p {
+    color: #897F88;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Opciones de asistencia */
+.invitation-rsvp button {
+    transition: all 0.25s ease;
+}
+
+.invitation-rsvp button[type="button"] {
+    border-radius: 12px;
+}
+
+/* Campos de texto */
+.invitation-rsvp input:not([type="checkbox"]),
+.invitation-rsvp textarea,
+.invitation-rsvp select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #DED4DF;
+    border-radius: 9px;
+    background: #FFFDFA;
+    color: #514B50;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.invitation-rsvp input:focus,
+.invitation-rsvp textarea:focus,
+.invitation-rsvp select:focus {
+    border-color: #806B91;
+    box-shadow: 0 0 0 3px rgba(128, 107, 145, 0.1);
+}
+
+.invitation-rsvp textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.invitation-rsvp input::placeholder,
+.invitation-rsvp textarea::placeholder {
+    color: #B5AAB5;
+}
+
+/* Botón de envío */
+.invitation-rsvp button[type="submit"] {
+    min-width: 220px;
+    padding: 14px 28px;
+    margin-top: 20px;
+    border: 1px solid #594568;
+    border-radius: 3px;
+    background: #594568;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.invitation-rsvp button[type="submit"]:hover:not(:disabled) {
+    background: #806B91;
+    border-color: #806B91;
+}
+
+.invitation-rsvp button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Móviles */
+@media (max-width: 600px) {
+    .invitation-rsvp {
+        margin: 30px 12px;
+        padding: 32px 20px;
+    }
+
+    .invitation-rsvp button[type="submit"] {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .invitation-rsvp button,
+    .invitation-rsvp input,
+    .invitation-rsvp textarea {
+        transition: none;
+    }
+}
+
+.invitation-couple-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.05;
+}
+
+.couple-name {
+    display: block;
+}
+
+.couple-ampersand {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 0.65em;
+    font-style: italic;
+    font-weight: 400;
+    color: #B9A17B;
+    margin: 8px 0;
 }
