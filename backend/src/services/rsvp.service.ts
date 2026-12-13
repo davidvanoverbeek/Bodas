@@ -32,9 +32,27 @@ export async function getPublicInvitation(token: string) {
             wedding: {
                 select: {
                     coupleNames: true,
+
+                    // Campos antiguos.
                     weddingDate: true,
                     venueName: true,
-                    venueAddress: true
+                    venueAddress: true,
+
+                    // Ceremonia.
+                    ceremonyDate: true,
+                    ceremonyTime: true,
+                    ceremonyVenueName: true,
+                    ceremonyVenueAddress: true,
+
+                    // Celebración.
+                    receptionDate: true,
+                    receptionTime: true,
+                    receptionVenueName: true,
+                    receptionVenueAddress: true,
+
+                    // Información adicional.
+                    rsvpDeadline: true,
+                    invitationMessage: true
                 }
             },
             rsvp: {
@@ -45,7 +63,7 @@ export async function getPublicInvitation(token: string) {
                     attendees: {
                         select: {
                             firstName: true,
-                            lastName: true, 
+                            lastName: true,
                             isChild: true
                         }
                     }

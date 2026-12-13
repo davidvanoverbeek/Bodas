@@ -358,7 +358,6 @@ a {
     margin-top: 15px;
 }
 
-
 /* =========================================
    8. ANIMACIONES GENERALES
 ========================================= */
@@ -441,6 +440,92 @@ a {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   11.  INVITACIÓN DE BODA
+========================================= */
+
+.invitation-paper {
+    position: relative;
+    padding: 10px;
+    background:
+        radial-gradient(
+            ellipse at 20% 20%,
+            rgba(255, 255, 255, 0.65),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #fdf8f2 0%,
+            #f8f0e9 50%,
+            #fdf8f2 100%
+        );
+    box-shadow:
+        0 15px 45px rgba(67, 45, 68, 0.12),
+        0 2px 8px rgba(67, 45, 68, 0.06);
+}
+
+.invitation-inner-border {
+    min-height: 100%;
+    border: 1px solid #a88ba9;
+    outline: 1px solid rgba(168, 139, 169, 0.35);
+    outline-offset: 4px;
+    padding: 0 18px 24px;
+}
+
+.invitation-couple-names {
+    max-width: 100%;
+    margin: 20px auto 0;
+    color: #56335e;
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(3.8rem, 11vw, 6.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.invitation-rsvp {
+    padding: 10px;
+    background: #f9f3ef;
+    box-shadow: 0 12px 35px rgba(67, 45, 68, 0.08);
+}
+
+.invitation-rsvp-inner {
+    border: 1px solid #d6c3d6;
+    padding: 28px 20px;
+    background: rgba(255, 253, 250, 0.75);
+}
+
+@media (min-width: 640px) {
+    .invitation-inner-border {
+        padding-left: 42px;
+        padding-right: 42px;
+        padding-bottom: 35px;
+    }
+
+    .invitation-rsvp-inner {
+        padding: 40px;
+    }
+}
+
+@media (max-width: 380px) {
+    .invitation-inner-border {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .invitation-couple-names {
+        font-size: 3.4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .invitation-rsvp *,
+    .invitation-paper * {
+        scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
 }

@@ -15,9 +15,27 @@ export interface PublicRSVP {
 
 export interface PublicWedding {
     coupleNames: string;
+
+    // Campos antiguos: se mantienen por compatibilidad.
     weddingDate: string | null;
     venueName: string | null;
     venueAddress: string | null;
+
+    // Ceremonia.
+    ceremonyDate: string | null;
+    ceremonyTime: string | null;
+    ceremonyVenueName: string | null;
+    ceremonyVenueAddress: string | null;
+
+    // Celebración.
+    receptionDate: string | null;
+    receptionTime: string | null;
+    receptionVenueName: string | null;
+    receptionVenueAddress: string | null;
+
+    // Información adicional.
+    rsvpDeadline: string | null;
+    invitationMessage: string | null;
 }
 
 export interface PublicInvitation {
@@ -52,6 +70,7 @@ export type SubmitRSVPInput =
     };
 
 export type InvitationLanguage = "es" | "nl";
+
 export interface SubmitRSVPResponse {
     success: boolean;
     message: string;
