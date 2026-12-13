@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import LanguageSwitcher from "../../../components/common/LanguageSwitcher";
 
 interface WeddingEnvelopeProps {
     coupleNames: string;
@@ -30,10 +29,6 @@ export default function WeddingEnvelope({
 
     return (
         <main className="envelope-screen">
-
-            <div className="absolute right-5 top-5">
-                <LanguageSwitcher />
-            </div>
 
             <div className="envelope-content">
 

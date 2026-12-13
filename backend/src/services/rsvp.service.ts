@@ -28,6 +28,7 @@ export async function getPublicInvitation(token: string) {
         select: {
             displayName: true,
             maxAttendees: true,
+            language: true,
             wedding: {
                 select: {
                     coupleNames: true,

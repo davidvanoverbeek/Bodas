@@ -23,6 +23,7 @@ export interface PublicWedding {
 export interface PublicInvitation {
     displayName: string;
     maxAttendees: number;
+    language: InvitationLanguage;
     wedding: PublicWedding;
     rsvp: PublicRSVP | null;
 }
@@ -50,6 +51,7 @@ export type SubmitRSVPInput =
         message?: string;
     };
 
+export type InvitationLanguage = "es" | "nl";
 export interface SubmitRSVPResponse {
     success: boolean;
     message: string;

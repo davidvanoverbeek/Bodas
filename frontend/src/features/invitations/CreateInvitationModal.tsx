@@ -2,7 +2,10 @@ import { useState, type FormEvent } from "react";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { createInvitation } from "../../services/invitations.service";
-import type { Invitation } from "./invitation.types";
+import type {
+    Invitation,
+    InvitationLanguage
+} from "./invitation.types";
 
 interface CreateInvitationModalProps {
     onClose: () => void;
@@ -15,14 +18,14 @@ export default function CreateInvitationModal({
 }: CreateInvitationModalProps) {
     const [displayName, setDisplayName] = useState("");
     const [maxAttendees, setMaxAttendees] = useState(1);
+    const [language, setLanguage] = useState<InvitationLanguage>("es");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [invitationLink, setInvitationLink] = useState("");
     const [copied, setCopied] = useState(false);
 
     const { t: tc } = useTranslation("common");
-    const { t, i18n } = useTranslation("invitations");
-
+    const { t } = useTranslation("invitations");
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -33,7 +36,8 @@ export default function CreateInvitationModal({
         try {
             const result = await createInvitation({
                 displayName: displayName.trim(),
-                maxAttendees
+                maxAttendees,
+                language
             });
 
             const linkUrl = new URL(
@@ -41,10 +45,7 @@ export default function CreateInvitationModal({
                 window.location.origin
             );
 
-            linkUrl.searchParams.set(
-                "lng",
-                i18n.resolvedLanguage === "nl" ? "nl" : "es"
-            );
+            linkUrl.searchParams.set("lng", language);
 
             const link = linkUrl.toString();
 
@@ -66,7 +67,6 @@ export default function CreateInvitationModal({
         }
     }
 
-
     async function copyLink() {
         try {
             await navigator.clipboard.writeText(invitationLink);
@@ -76,16 +76,15 @@ export default function CreateInvitationModal({
         }
     }
 
-
     const whatsappMessage = encodeURIComponent(
         t("whatsappMessage", {
             name: displayName,
-            url: invitationLink
+            url: invitationLink,
+            lng: language
         })
     );
 
     const whatsappUrl = `https://wa.me/?text=${whatsappMessage}`;
-
 
     return (
         <div
@@ -99,16 +98,13 @@ export default function CreateInvitationModal({
                 }
             }}
         >
-
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="create-invitation-title"
                 className="w-full max-w-lg rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-7 shadow-2xl"
             >
-
                 <div className="mb-7 flex items-start justify-between">
-
                     <div>
                         <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary-light)]">
                             {t("modal.eyebrow")}
@@ -133,17 +129,13 @@ export default function CreateInvitationModal({
                     >
                         ×
                     </button>
-
                 </div>
 
-
                 {!invitationLink ? (
-
                     <form
                         onSubmit={handleSubmit}
                         className="space-y-5"
                     >
-
                         <div>
                             <label
                                 htmlFor="displayName"
@@ -170,7 +162,6 @@ export default function CreateInvitationModal({
                                 {t("modal.nameHelp")}
                             </p>
                         </div>
-
 
                         <div>
                             <label
@@ -199,6 +190,32 @@ export default function CreateInvitationModal({
                             </p>
                         </div>
 
+                        <div>
+                            <label
+                                htmlFor="invitationLanguage"
+                                className="mb-2 block text-sm font-medium text-[var(--color-text)]"
+                            >
+                                {t("modal.languageLabel")}
+                            </label>
+
+                            <select
+                                id="invitationLanguage"
+                                value={language}
+                                onChange={(event) =>
+                                    setLanguage(
+                                        event.target.value as InvitationLanguage
+                                    )
+                                }
+                                className="form-input"
+                            >
+                                <option value="es">🇪🇸 Español</option>
+                                <option value="nl">🇳🇱 Nederlands</option>
+                            </select>
+
+                            <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+                                {t("modal.languageHelp")}
+                            </p>
+                        </div>
 
                         {error && (
                             <div
@@ -209,9 +226,7 @@ export default function CreateInvitationModal({
                             </div>
                         )}
 
-
                         <div className="flex gap-3 pt-3">
-
                             <button
                                 type="button"
                                 onClick={onClose}
@@ -236,17 +251,11 @@ export default function CreateInvitationModal({
                                     ? t("modal.creating")
                                     : t("modal.create")}
                             </button>
-
                         </div>
-
                     </form>
-
                 ) : (
-
                     <div className="space-y-5">
-
                         <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-secondary)] p-4">
-
                             <div className="flex items-center gap-2 text-[var(--color-primary)]">
                                 <span className="text-xl">✓</span>
 
@@ -258,9 +267,7 @@ export default function CreateInvitationModal({
                             <p className="mt-2 text-sm text-[var(--color-text)]">
                                 {t("modal.shareDescription")}
                             </p>
-
                         </div>
-
 
                         <div>
                             <label
@@ -280,7 +287,6 @@ export default function CreateInvitationModal({
                             />
                         </div>
 
-
                         {error && (
                             <p
                                 role="alert"
@@ -289,7 +295,6 @@ export default function CreateInvitationModal({
                                 {error}
                             </p>
                         )}
-
 
                         <button
                             type="button"
@@ -301,7 +306,6 @@ export default function CreateInvitationModal({
                                 : t("modal.copy")}
                         </button>
 
-
                         <a
                             href={whatsappUrl}
                             target="_blank"
@@ -311,11 +315,9 @@ export default function CreateInvitationModal({
                             {t("modal.whatsapp")}
                         </a>
 
-
                         <p className="text-xs leading-relaxed text-[var(--color-gold)]">
                             {t("modal.tokenWarning")}
                         </p>
-
 
                         <button
                             type="button"
@@ -324,13 +326,9 @@ export default function CreateInvitationModal({
                         >
                             {tc("close")}
                         </button>
-
                     </div>
-
                 )}
-
             </div>
-
         </div>
     );
 }

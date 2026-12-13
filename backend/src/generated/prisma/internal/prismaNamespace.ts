@@ -861,7 +861,9 @@ export const InvitationScalarFieldEnum = {
   weddingId: 'weddingId',
   displayName: 'displayName',
   maxAttendees: 'maxAttendees',
+  language: 'language',
   tokenHash: 'tokenHash',
+  tokenEncrypted: 'tokenEncrypted',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

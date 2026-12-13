@@ -15,8 +15,6 @@ import {
     submitPublicRSVP
 } from "../../../services/public-invitations.service";
 
-import LanguageSwitcher from "../../../components/common/LanguageSwitcher";
-
 import type {
     PublicInvitation,
     RSVPAttendeeInput,
@@ -76,6 +74,9 @@ export default function PublicInvitationPage() {
 
             const data = await getPublicInvitation(token);
 
+            // El idioma de la invitación determina el idioma público.
+            await i18n.changeLanguage(data.language);
+
             setInvitation(data);
 
             if (
@@ -119,7 +120,7 @@ export default function PublicInvitationPage() {
             setLoading(false);
         }
 
-    }, [token, t]);
+    }, [token, t, i18n]);
 
 
     useEffect(() => {
@@ -356,12 +357,6 @@ export default function PublicInvitationPage() {
         <main className="min-h-screen bg-[#f7f5ef] px-5 py-8">
 
             <div className="mx-auto max-w-2xl">
-
-                {/* Selector idioma */}
-                <div className="mb-8 flex justify-end">
-                    <LanguageSwitcher />
-                </div>
-
 
                 {/* CABECERA */}
                 <section className="rounded-t-[2rem] bg-[#718675] px-8 py-16 text-center text-white">

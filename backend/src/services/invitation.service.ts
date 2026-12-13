@@ -1,5 +1,9 @@
 import { prisma } from "../config/database.js";
-import { createInvitationToken } from "../utils/invitation-token.js";
+
+import {
+    createInvitationToken,
+    decryptInvitationToken
+} from "../utils/invitation-token.js";
 
 import type {
     CreateInvitationInput,
@@ -11,6 +15,7 @@ const invitationAdminSelect = {
     weddingId: true,
     displayName: true,
     maxAttendees: true,
+    language: true,
     isActive: true,
     createdAt: true,
     updatedAt: true,
@@ -38,14 +43,17 @@ export async function createInvitation(
     weddingId: string,
     data: CreateInvitationInput
 ) {
-    const { token, tokenHash } = createInvitationToken();
+    const { token, tokenHash, tokenEncrypted } =
+        createInvitationToken();
 
     const invitation = await prisma.invitation.create({
         data: {
             weddingId,
             displayName: data.displayName,
             maxAttendees: data.maxAttendees,
-            tokenHash
+            language: data.language,
+            tokenHash,
+            tokenEncrypted
         },
         select: invitationAdminSelect
     });
@@ -79,6 +87,27 @@ export async function getInvitationById(
         },
         select: invitationAdminSelect
     });
+}
+
+export async function getInvitationToken(
+    weddingId: string,
+    invitationId: string
+) {
+    const invitation = await prisma.invitation.findFirst({
+        where: {
+            id: invitationId,
+            weddingId
+        },
+        select: {
+            tokenEncrypted: true
+        }
+    });
+
+    if (!invitation?.tokenEncrypted) {
+        return null;
+    }
+
+    return decryptInvitationToken(invitation.tokenEncrypted);
 }
 
 export async function updateInvitation(
@@ -162,7 +191,8 @@ export async function regenerateInvitationToken(
     weddingId: string,
     invitationId: string
 ) {
-    const { token, tokenHash } = createInvitationToken();
+    const { token, tokenHash, tokenEncrypted } =
+        createInvitationToken();
 
     const result = await prisma.invitation.updateMany({
         where: {
@@ -170,7 +200,8 @@ export async function regenerateInvitationToken(
             weddingId
         },
         data: {
-            tokenHash
+            tokenHash,
+            tokenEncrypted
         }
     });
 

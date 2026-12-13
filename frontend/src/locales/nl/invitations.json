@@ -79,7 +79,9 @@
     "copyError": "De link kon niet worden gekopieerd.",
     "whatsapp": "Delen via WhatsApp",
     "tokenWarning": "Bewaar deze link goed. Als je hem kwijtraakt, kun je vanuit het beheerpaneel een nieuwe aanmaken. De oude link werkt dan niet meer.",
-    "createError": "De uitnodiging kon niet worden aangemaakt."
+    "createError": "De uitnodiging kon niet worden aangemaakt.",
+    "languageLabel": "Taal van de uitnodiging",
+    "languageHelp": "De gasten zien de uitnodiging in deze taal."
   },
   "whatsappMessage": "Hallo {{name}}! Hier is jullie uitnodiging voor onze bruiloft. Bevestig jullie aanwezigheid via deze link: {{url}}",
   "confirmations": {

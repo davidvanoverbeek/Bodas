@@ -12,20 +12,25 @@ const maxAttendeesSchema = z
     .min(1, "Debe haber al menos una plaza")
     .max(2147483647, "El número de plazas es demasiado elevado");
 
+export const invitationLanguageSchema = z.enum(["es", "nl"]);
+
 export const createInvitationSchema = z.object({
     displayName: displayNameSchema,
-    maxAttendees: maxAttendeesSchema.default(1)
+    maxAttendees: maxAttendeesSchema.default(1),
+    language: invitationLanguageSchema.default("es")
 }).strict();
 
 export const updateInvitationSchema = z.object({
     displayName: displayNameSchema.optional(),
     maxAttendees: maxAttendeesSchema.optional(),
-    isActive: z.boolean().optional()
+    isActive: z.boolean().optional(),
+    language: invitationLanguageSchema.optional()
 }).strict().refine(
     (data) =>
         data.displayName !== undefined ||
         data.maxAttendees !== undefined ||
-        data.isActive !== undefined,
+        data.isActive !== undefined ||
+        data.language !== undefined,
     {
         message: "Debes proporcionar al menos un campo para modificar"
     }

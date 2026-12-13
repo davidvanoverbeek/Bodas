@@ -2,18 +2,21 @@ import { api } from "./api";
 
 import type {
     Invitation,
+    InvitationLanguage,
     InvitationsApiResponse
 } from "../features/invitations/invitation.types";
 
 export interface CreateInvitationInput {
     displayName: string;
     maxAttendees: number;
+    language: InvitationLanguage;
 }
 
 export interface UpdateInvitationInput {
     displayName?: string;
     maxAttendees?: number;
     isActive?: boolean;
+    language?: InvitationLanguage;
 }
 
 export interface CreateInvitationResponse {
@@ -29,7 +32,7 @@ interface InvitationApiResponse {
     data: Invitation;
 }
 
-interface DeleteInvitationresponse {
+interface DeleteInvitationResponse {
     success: boolean;
     message: string;
 }
@@ -79,10 +82,10 @@ export async function deactivateInvitation(
     return response.data.data;
 }
 
-// Eliminar una invitacion
+// Eliminar una invitación.
 export async function permanentlyDeleteInvitation(
     id: string
-) : Promise<DeleteInvitationresponse> {
+): Promise<DeleteInvitationResponse> {
     const response = await api.delete(
         `/invitations/${id}/permanent`
     );
@@ -90,6 +93,7 @@ export async function permanentlyDeleteInvitation(
     return response.data;
 }
 
+// Regenerar el enlace de una invitación.
 export async function regenerateInvitationLink(
     id: string
 ): Promise<{

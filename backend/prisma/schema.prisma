@@ -78,7 +78,11 @@ model Invitation {
 
   maxAttendees Int      @default(1)
 
+  language     String   @default("es")
+
   tokenHash    String   @unique
+
+  tokenEncrypted String?
 
   isActive     Boolean  @default(true)
 

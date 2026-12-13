@@ -86,7 +86,7 @@ export default function AdminLayout() {
                         className={navLinkClass}
                     >
                         <span>♡</span>
-                        {t("confirmations", { ns: "invitations" })}
+                        {t("confirmations.nav", { ns: "invitations" })}
                     </NavLink>
 
                     <div className="my-4 border-t border-[var(--color-border)]" />

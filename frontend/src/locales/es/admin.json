@@ -50,5 +50,16 @@
     "weddingNamesValidation": "Introduce al menos dos caracteres para los nombres.",
     "saveChanges": "Guardar cambios",
     "saving": "Guardando...",
-    "loading": "Cargando..."
+    "loading": "Cargando...",
+    "capacityTitle": "Control de plazas",
+    "capacityOccupied": "Ocupación",
+    "totalPlaces": "Plazas totales",
+    "occupiedPlaces": "Plazas ocupadas",
+    "remainingPlaces": "Plazas disponibles",
+    "attendeeBreakdown": "Desglose de asistentes",
+    "adults": "Adultos",
+    "children": "Niños",
+    "dietaryTitle": "Alergias e intolerancias",
+    "dietaryDescription": "Resumen de las necesidades alimentarias comunicadas por los invitados.",
+    "noDietaryRequirements": "Todavía no se han comunicado alergias o intolerancias."
 }

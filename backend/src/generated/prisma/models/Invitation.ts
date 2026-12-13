@@ -39,7 +39,9 @@ export type InvitationMinAggregateOutputType = {
   weddingId: string | null
   displayName: string | null
   maxAttendees: number | null
+  language: string | null
   tokenHash: string | null
+  tokenEncrypted: string | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -50,7 +52,9 @@ export type InvitationMaxAggregateOutputType = {
   weddingId: string | null
   displayName: string | null
   maxAttendees: number | null
+  language: string | null
   tokenHash: string | null
+  tokenEncrypted: string | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -61,7 +65,9 @@ export type InvitationCountAggregateOutputType = {
   weddingId: number
   displayName: number
   maxAttendees: number
+  language: number
   tokenHash: number
+  tokenEncrypted: number
   isActive: number
   createdAt: number
   updatedAt: number
@@ -82,7 +88,9 @@ export type InvitationMinAggregateInputType = {
   weddingId?: true
   displayName?: true
   maxAttendees?: true
+  language?: true
   tokenHash?: true
+  tokenEncrypted?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -93,7 +101,9 @@ export type InvitationMaxAggregateInputType = {
   weddingId?: true
   displayName?: true
   maxAttendees?: true
+  language?: true
   tokenHash?: true
+  tokenEncrypted?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -104,7 +114,9 @@ export type InvitationCountAggregateInputType = {
   weddingId?: true
   displayName?: true
   maxAttendees?: true
+  language?: true
   tokenHash?: true
+  tokenEncrypted?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -202,7 +214,9 @@ export type InvitationGroupByOutputType = {
   weddingId: string
   displayName: string
   maxAttendees: number
+  language: string
   tokenHash: string
+  tokenEncrypted: string | null
   isActive: boolean
   createdAt: Date
   updatedAt: Date
@@ -236,7 +250,9 @@ export type InvitationWhereInput = {
   weddingId?: Prisma.UuidFilter<"Invitation"> | string
   displayName?: Prisma.StringFilter<"Invitation"> | string
   maxAttendees?: Prisma.IntFilter<"Invitation"> | number
+  language?: Prisma.StringFilter<"Invitation"> | string
   tokenHash?: Prisma.StringFilter<"Invitation"> | string
+  tokenEncrypted?: Prisma.StringNullableFilter<"Invitation"> | string | null
   isActive?: Prisma.BoolFilter<"Invitation"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
@@ -249,7 +265,9 @@ export type InvitationOrderByWithRelationInput = {
   weddingId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   maxAttendees?: Prisma.SortOrder
+  language?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
+  tokenEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -266,6 +284,8 @@ export type InvitationWhereUniqueInput = Prisma.AtLeast<{
   weddingId?: Prisma.UuidFilter<"Invitation"> | string
   displayName?: Prisma.StringFilter<"Invitation"> | string
   maxAttendees?: Prisma.IntFilter<"Invitation"> | number
+  language?: Prisma.StringFilter<"Invitation"> | string
+  tokenEncrypted?: Prisma.StringNullableFilter<"Invitation"> | string | null
   isActive?: Prisma.BoolFilter<"Invitation"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
@@ -278,7 +298,9 @@ export type InvitationOrderByWithAggregationInput = {
   weddingId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   maxAttendees?: Prisma.SortOrder
+  language?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
+  tokenEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -297,7 +319,9 @@ export type InvitationScalarWhereWithAggregatesInput = {
   weddingId?: Prisma.UuidWithAggregatesFilter<"Invitation"> | string
   displayName?: Prisma.StringWithAggregatesFilter<"Invitation"> | string
   maxAttendees?: Prisma.IntWithAggregatesFilter<"Invitation"> | number
+  language?: Prisma.StringWithAggregatesFilter<"Invitation"> | string
   tokenHash?: Prisma.StringWithAggregatesFilter<"Invitation"> | string
+  tokenEncrypted?: Prisma.StringNullableWithAggregatesFilter<"Invitation"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Invitation"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Invitation"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Invitation"> | Date | string
@@ -307,7 +331,9 @@ export type InvitationCreateInput = {
   id?: string
   displayName: string
   maxAttendees?: number
+  language?: string
   tokenHash: string
+  tokenEncrypted?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -320,7 +346,9 @@ export type InvitationUncheckedCreateInput = {
   weddingId: string
   displayName: string
   maxAttendees?: number
+  language?: string
   tokenHash: string
+  tokenEncrypted?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -331,7 +359,9 @@ export type InvitationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   maxAttendees?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -344,7 +374,9 @@ export type InvitationUncheckedUpdateInput = {
   weddingId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   maxAttendees?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -356,7 +388,9 @@ export type InvitationCreateManyInput = {
   weddingId: string
   displayName: string
   maxAttendees?: number
+  language?: string
   tokenHash: string
+  tokenEncrypted?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -366,7 +400,9 @@ export type InvitationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   maxAttendees?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -377,7 +413,9 @@ export type InvitationUncheckedUpdateManyInput = {
   weddingId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   maxAttendees?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -398,7 +436,9 @@ export type InvitationCountOrderByAggregateInput = {
   weddingId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   maxAttendees?: Prisma.SortOrder
+  language?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
+  tokenEncrypted?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -413,7 +453,9 @@ export type InvitationMaxOrderByAggregateInput = {
   weddingId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   maxAttendees?: Prisma.SortOrder
+  language?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
+  tokenEncrypted?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -424,7 +466,9 @@ export type InvitationMinOrderByAggregateInput = {
   weddingId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   maxAttendees?: Prisma.SortOrder
+  language?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
+  tokenEncrypted?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -511,7 +555,9 @@ export type InvitationCreateWithoutWeddingInput = {
   id?: string
   displayName: string
   maxAttendees?: number
+  language?: string
   tokenHash: string
+  tokenEncrypted?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -522,7 +568,9 @@ export type InvitationUncheckedCreateWithoutWeddingInput = {
   id?: string
   displayName: string
   maxAttendees?: number
+  language?: string
   tokenHash: string
+  tokenEncrypted?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -563,7 +611,9 @@ export type InvitationScalarWhereInput = {
   weddingId?: Prisma.UuidFilter<"Invitation"> | string
   displayName?: Prisma.StringFilter<"Invitation"> | string
   maxAttendees?: Prisma.IntFilter<"Invitation"> | number
+  language?: Prisma.StringFilter<"Invitation"> | string
   tokenHash?: Prisma.StringFilter<"Invitation"> | string
+  tokenEncrypted?: Prisma.StringNullableFilter<"Invitation"> | string | null
   isActive?: Prisma.BoolFilter<"Invitation"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
@@ -573,7 +623,9 @@ export type InvitationCreateWithoutRsvpInput = {
   id?: string
   displayName: string
   maxAttendees?: number
+  language?: string
   tokenHash: string
+  tokenEncrypted?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -585,7 +637,9 @@ export type InvitationUncheckedCreateWithoutRsvpInput = {
   weddingId: string
   displayName: string
   maxAttendees?: number
+  language?: string
   tokenHash: string
+  tokenEncrypted?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -611,7 +665,9 @@ export type InvitationUpdateWithoutRsvpInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   maxAttendees?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -623,7 +679,9 @@ export type InvitationUncheckedUpdateWithoutRsvpInput = {
   weddingId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   maxAttendees?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -633,7 +691,9 @@ export type InvitationCreateManyWeddingInput = {
   id?: string
   displayName: string
   maxAttendees?: number
+  language?: string
   tokenHash: string
+  tokenEncrypted?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -643,7 +703,9 @@ export type InvitationUpdateWithoutWeddingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   maxAttendees?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -654,7 +716,9 @@ export type InvitationUncheckedUpdateWithoutWeddingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   maxAttendees?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -665,7 +729,9 @@ export type InvitationUncheckedUpdateManyWithoutWeddingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   maxAttendees?: Prisma.IntFieldUpdateOperationsInput | number
+  language?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -678,7 +744,9 @@ export type InvitationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   weddingId?: boolean
   displayName?: boolean
   maxAttendees?: boolean
+  language?: boolean
   tokenHash?: boolean
+  tokenEncrypted?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -691,7 +759,9 @@ export type InvitationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   weddingId?: boolean
   displayName?: boolean
   maxAttendees?: boolean
+  language?: boolean
   tokenHash?: boolean
+  tokenEncrypted?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -703,7 +773,9 @@ export type InvitationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   weddingId?: boolean
   displayName?: boolean
   maxAttendees?: boolean
+  language?: boolean
   tokenHash?: boolean
+  tokenEncrypted?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -715,13 +787,15 @@ export type InvitationSelectScalar = {
   weddingId?: boolean
   displayName?: boolean
   maxAttendees?: boolean
+  language?: boolean
   tokenHash?: boolean
+  tokenEncrypted?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type InvitationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "weddingId" | "displayName" | "maxAttendees" | "tokenHash" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["invitation"]>
+export type InvitationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "weddingId" | "displayName" | "maxAttendees" | "language" | "tokenHash" | "tokenEncrypted" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["invitation"]>
 export type InvitationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   wedding?: boolean | Prisma.WeddingDefaultArgs<ExtArgs>
   rsvp?: boolean | Prisma.Invitation$rsvpArgs<ExtArgs>
@@ -744,7 +818,9 @@ export type $InvitationPayload<ExtArgs extends runtime.Types.Extensions.Internal
     weddingId: string
     displayName: string
     maxAttendees: number
+    language: string
     tokenHash: string
+    tokenEncrypted: string | null
     isActive: boolean
     createdAt: Date
     updatedAt: Date
@@ -1177,7 +1253,9 @@ export interface InvitationFieldRefs {
   readonly weddingId: Prisma.FieldRef<"Invitation", 'String'>
   readonly displayName: Prisma.FieldRef<"Invitation", 'String'>
   readonly maxAttendees: Prisma.FieldRef<"Invitation", 'Int'>
+  readonly language: Prisma.FieldRef<"Invitation", 'String'>
   readonly tokenHash: Prisma.FieldRef<"Invitation", 'String'>
+  readonly tokenEncrypted: Prisma.FieldRef<"Invitation", 'String'>
   readonly isActive: Prisma.FieldRef<"Invitation", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Invitation", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Invitation", 'DateTime'>

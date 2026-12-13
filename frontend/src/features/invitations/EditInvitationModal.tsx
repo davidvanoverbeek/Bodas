@@ -2,7 +2,10 @@ import { useState, type FormEvent } from "react";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { updateInvitation } from "../../services/invitations.service";
-import type { Invitation } from "./invitation.types";
+import type {
+    Invitation,
+    InvitationLanguage
+} from "./invitation.types";
 
 interface EditInvitationModalProps {
     invitation: Invitation;
@@ -23,6 +26,10 @@ export default function EditInvitationModal({
         invitation.maxAttendees
     );
 
+    const [language, setLanguage] = useState<InvitationLanguage>(
+        invitation.language
+    );
+
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -33,7 +40,6 @@ export default function EditInvitationModal({
         invitation.rsvp?.status === "ACCEPTED"
             ? invitation.rsvp._count.attendees
             : 0;
-
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -46,7 +52,8 @@ export default function EditInvitationModal({
                 invitation.id,
                 {
                     displayName: displayName.trim(),
-                    maxAttendees
+                    maxAttendees,
+                    language
                 }
             );
 
@@ -70,7 +77,6 @@ export default function EditInvitationModal({
         }
     }
 
-
     return (
         <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-primary)]/40 p-4 backdrop-blur-sm"
@@ -83,16 +89,13 @@ export default function EditInvitationModal({
                 }
             }}
         >
-
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="edit-invitation-title"
                 className="w-full max-w-lg rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-7 shadow-2xl"
             >
-
                 <div className="mb-7 flex items-start justify-between">
-
                     <div>
                         <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary-light)]">
                             {t("modal.eyebrow")}
@@ -115,15 +118,12 @@ export default function EditInvitationModal({
                     >
                         ×
                     </button>
-
                 </div>
-
 
                 <form
                     onSubmit={handleSubmit}
                     className="space-y-5"
                 >
-
                     <div>
                         <label
                             htmlFor="editDisplayName"
@@ -145,7 +145,6 @@ export default function EditInvitationModal({
                             className="form-input"
                         />
                     </div>
-
 
                     <div>
                         <label
@@ -176,6 +175,32 @@ export default function EditInvitationModal({
                         </p>
                     </div>
 
+                    <div>
+                        <label
+                            htmlFor="editInvitationLanguage"
+                            className="mb-2 block text-sm font-medium text-[var(--color-text)]"
+                        >
+                            {t("modal.languageLabel")}
+                        </label>
+
+                        <select
+                            id="editInvitationLanguage"
+                            value={language}
+                            onChange={(event) =>
+                                setLanguage(
+                                    event.target.value as InvitationLanguage
+                                )
+                            }
+                            className="form-input"
+                        >
+                            <option value="es">🇪🇸 Español</option>
+                            <option value="nl">🇳🇱 Nederlands</option>
+                        </select>
+
+                        <p className="mt-2 text-xs text-[var(--color-text-muted)]">
+                            {t("modal.languageHelp")}
+                        </p>
+                    </div>
 
                     {error && (
                         <div
@@ -186,9 +211,7 @@ export default function EditInvitationModal({
                         </div>
                     )}
 
-
                     <div className="flex gap-3 pt-3">
-
                         <button
                             type="button"
                             onClick={onClose}
@@ -213,13 +236,9 @@ export default function EditInvitationModal({
                                 ? t("editModal.saving")
                                 : t("editModal.save")}
                         </button>
-
                     </div>
-
                 </form>
-
             </div>
-
         </div>
     );
 }

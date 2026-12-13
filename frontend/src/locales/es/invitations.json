@@ -79,7 +79,9 @@
     "copyError": "No se pudo copiar el enlace.",
     "whatsapp": "Compartir por WhatsApp",
     "tokenWarning": "Guarda este enlace. Si lo pierdes, podrás generar uno nuevo desde el panel, pero el enlace anterior dejará de funcionar.",
-    "createError": "No se pudo crear la invitación."
+    "createError": "No se pudo crear la invitación.",
+    "languageLabel": "Idioma de la invitación",
+    "languageHelp": "Los invitados verán la invitación en este idioma."
   },
   "whatsappMessage": "¡Hola! {{name}}, aquí tienes tu invitación a nuestra boda. Confirma tu asistencia en este enlace: {{url}}",
   "confirmations": {

@@ -50,6 +50,15 @@
     "weddingNamesValidation": "Vul minimaal twee tekens in voor de namen.",
     "saveChanges": "Wijzigingen opslaan",
     "saving": "Opslaan...",
-    "loading": "Laden..."
-
+    "loading": "Laden...","capacityTitle": "Overzicht van plaatsen",
+    "capacityOccupied": "Bezetting",
+    "totalPlaces": "Totaal aantal plaatsen",
+    "occupiedPlaces": "Bezette plaatsen",
+    "remainingPlaces": "Beschikbare plaatsen",
+    "attendeeBreakdown": "Overzicht van gasten",
+    "adults": "Volwassenen",
+    "children": "Kinderen",
+    "dietaryTitle": "Allergieën en intoleranties",
+    "dietaryDescription": "Overzicht van de voedingsbehoeften die door de gasten zijn doorgegeven.",
+    "noDietaryRequirements": "Er zijn nog geen allergieën of intoleranties doorgegeven."
 }
