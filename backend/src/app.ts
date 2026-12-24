@@ -71,20 +71,8 @@ app.use(
 
             callback(null, false);
         },
-
-        methods: [
-            "GET",
-            "POST",
-            "PUT",
-            "PATCH",
-            "DELETE"
-        ],
-
-        allowedHeaders: [
-            "Content-Type",
-            "Authorization"
-        ],
-
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+        allowedHeaders: ["Content-Type", "Authorization"],
         credentials: false,
         maxAge: 86400
     })
@@ -113,15 +101,18 @@ app.get("/api/health/db", async (_req, res) => {
             message: "Conexión con PostgreSQL correcta"
         });
     } catch {
-        console.error(
-            "[DATABASE_HEALTH_CHECK] Error de conexión"
-        );
+        console.error("[DATABASE_HEALTH_CHECK] Error de conexión");
 
         res.status(503).json({
             success: false,
             message: "No se pudo conectar con la base de datos"
         });
     }
+});
+
+app.use((req, _res, next) => {
+    console.log("[DEBUG]", req.method, req.url, req.originalUrl);
+    next();
 });
 
 app.use("/api/auth", authRoutes);

@@ -36,15 +36,9 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
     (response) => response,
     (error) => {
-        if (
-            error.response?.status === 401 &&
-            currentAccessToken
-        ) {
+        if (error.response?.status === 401 && currentAccessToken) {
             currentAccessToken = null;
-
-            window.dispatchEvent(
-                new Event("auth:expired")
-            );
+            window.dispatchEvent(new Event("auth:expired"));
         }
 
         return Promise.reject(error);
