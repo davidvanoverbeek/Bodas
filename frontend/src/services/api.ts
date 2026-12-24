@@ -1,10 +1,15 @@
 import axios from "axios";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const rawApiUrl = import.meta.env.VITE_API_URL;
 
-if (!API_URL) {
+if (!rawApiUrl) {
     throw new Error("VITE_API_URL no está configurada.");
 }
+
+const normalizedBaseUrl = rawApiUrl.trim().replace(/\/+$/, "");
+const API_URL = normalizedBaseUrl.endsWith("/api")
+    ? normalizedBaseUrl
+    : `${normalizedBaseUrl}/api`;
 
 export const api = axios.create({
     baseURL: API_URL,
@@ -45,4 +50,3 @@ api.interceptors.response.use(
         return Promise.reject(error);
     }
 );
-

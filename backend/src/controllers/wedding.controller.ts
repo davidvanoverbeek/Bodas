@@ -4,17 +4,9 @@ import type {
     NextFunction
 } from "express";
 
-import {
-    updateWeddingSchema
-} from "../schemas/wedding.schema.js";
-
-import {
-    getWedding,
-    updateWedding
-} from "../services/wedding.service.js";
-
+import { updateWeddingSchema } from "../schemas/wedding.schema.js";
+import { getWedding, updateWedding } from "../services/wedding.service.js";
 import { getAuth } from "../types/auth.js";
-
 
 export async function getWeddingController(
     req: Request,
@@ -32,10 +24,7 @@ export async function getWeddingController(
     }
 
     try {
-
-        const wedding = await getWedding(
-            weddingId
-        );
+        const wedding = await getWedding(weddingId);
 
         if (!wedding) {
             res.status(404).json({
@@ -49,12 +38,10 @@ export async function getWeddingController(
             success: true,
             data: wedding
         });
-
     } catch (error) {
         next(error);
     }
 }
-
 
 export async function updateWeddingController(
     req: Request,
@@ -72,33 +59,24 @@ export async function updateWeddingController(
     }
 
     try {
-
-        const validation = updateWeddingSchema.safeParse(
-            req.body
-        );
+        const validation = updateWeddingSchema.safeParse(req.body);
 
         if (!validation.success) {
-
             res.status(400).json({
                 success: false,
                 message: "Los datos proporcionados no son válidos.",
                 errors: validation.error.flatten().fieldErrors
             });
-
             return;
         }
 
-        const wedding = await updateWedding(
-            weddingId,
-            validation.data
-        );
+        const wedding = await updateWedding(weddingId, validation.data);
 
         res.status(200).json({
             success: true,
             message: "La configuración de la boda se ha actualizado correctamente.",
             data: wedding
         });
-
     } catch (error) {
         next(error);
     }

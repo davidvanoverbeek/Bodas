@@ -26,7 +26,7 @@ const configuredOrigins =
 const allowedOrigins = new Set(
     configuredOrigins
         .split(",")
-        .map((origin) => origin.trim())
+        .map((origin) => origin.trim().replace(/\/+$/, ""))
         .filter(Boolean)
 );
 
@@ -62,7 +62,9 @@ app.use(
 app.use(
     cors({
         origin: (origin, callback) => {
-            if (!origin || allowedOrigins.has(origin)) {
+            const normalizedOrigin = origin?.replace(/\/+$/, "");
+
+            if (!normalizedOrigin || allowedOrigins.has(normalizedOrigin)) {
                 callback(null, true);
                 return;
             }
@@ -110,8 +112,7 @@ app.get("/api/health/db", async (_req, res) => {
             success: true,
             message: "Conexión con PostgreSQL correcta"
         });
-
-    } catch (error) {
+    } catch {
         console.error(
             "[DATABASE_HEALTH_CHECK] Error de conexión"
         );
@@ -123,35 +124,12 @@ app.get("/api/health/db", async (_req, res) => {
     }
 });
 
-app.use(
-    "/api/auth",
-    authRoutes
-);
-
-app.use(
-    "/api/invitations",
-    invitationRoutes
-);
-
-app.use(
-    "/api/public/invitations",
-    publicInvitationRoutes
-);
-
-app.use(
-    "/api/dashboard",
-    dashboardRoutes
-);
-
-app.use(
-    "/api/wedding",
-    weddingRoutes
-);
-
-app.use(
-    "/api/exports",
-    exportRoutes
-);
+app.use("/api/auth", authRoutes);
+app.use("/api/invitations", invitationRoutes);
+app.use("/api/public/invitations", publicInvitationRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/wedding", weddingRoutes);
+app.use("/api/exports", exportRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
