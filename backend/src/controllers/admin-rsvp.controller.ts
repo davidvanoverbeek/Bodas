@@ -8,12 +8,14 @@ import {
     getAdminRsvpResponses
 } from "../services/rsvp.service.js";
 
+import { getAuth } from "../types/auth.js";
+
 export async function getAdminRsvpResponsesController(
     req: Request,
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const weddingId = req.auth?.weddingId;
+    const weddingId = getAuth(req)?.weddingId;
 
     if (!weddingId) {
         res.status(401).json({

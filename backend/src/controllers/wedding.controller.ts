@@ -13,17 +13,28 @@ import {
     updateWedding
 } from "../services/wedding.service.js";
 
+import { getAuth } from "../types/auth.js";
+
 
 export async function getWeddingController(
     req: Request,
     res: Response,
     next: NextFunction
 ): Promise<void> {
+    const weddingId = getAuth(req)?.weddingId;
+
+    if (!weddingId) {
+        res.status(401).json({
+            success: false,
+            message: "No estás autenticado."
+        });
+        return;
+    }
 
     try {
 
         const wedding = await getWedding(
-            req.auth!.weddingId
+            weddingId
         );
 
         if (!wedding) {
@@ -50,6 +61,15 @@ export async function updateWeddingController(
     res: Response,
     next: NextFunction
 ): Promise<void> {
+    const weddingId = getAuth(req)?.weddingId;
+
+    if (!weddingId) {
+        res.status(401).json({
+            success: false,
+            message: "No estás autenticado."
+        });
+        return;
+    }
 
     try {
 
@@ -69,7 +89,7 @@ export async function updateWeddingController(
         }
 
         const wedding = await updateWedding(
-            req.auth!.weddingId,
+            weddingId,
             validation.data
         );
 

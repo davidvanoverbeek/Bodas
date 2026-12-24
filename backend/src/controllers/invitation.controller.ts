@@ -21,13 +21,15 @@ import {
     regenerateInvitationToken
 } from "../services/invitation.service.js";
 
+import { getAuth } from "../types/auth.js";
+
 
 export async function createInvitationController(
     req: Request,
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const weddingId = req.auth?.weddingId;
+    const weddingId = getAuth(req)?.weddingId;
 
     if (!weddingId) {
         res.status(401).json({
@@ -69,7 +71,7 @@ export async function getInvitationsController(
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const weddingId = req.auth?.weddingId;
+    const weddingId = getAuth(req)?.weddingId;
 
     if (!weddingId) {
         res.status(401).json({
@@ -97,7 +99,7 @@ export async function getInvitationController(
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const weddingId = req.auth?.weddingId;
+    const weddingId = getAuth(req)?.weddingId;
 
     if (!weddingId) {
         res.status(401).json({
@@ -146,7 +148,7 @@ export async function updateInvitationController(
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const weddingId = req.auth?.weddingId;
+    const weddingId = getAuth(req)?.weddingId;
 
     if (!weddingId) {
         res.status(401).json({
@@ -213,7 +215,7 @@ export async function deactivateInvitationController(
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const weddingId = req.auth?.weddingId;
+    const weddingId = getAuth(req)?.weddingId;
 
     if (!weddingId) {
         res.status(401).json({
@@ -263,7 +265,7 @@ export async function regenerateInvitationTokenController(
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const weddingId = req.auth?.weddingId;
+    const weddingId = getAuth(req)?.weddingId;
 
     if (!weddingId) {
         res.status(401).json({
@@ -315,7 +317,7 @@ export async function permanentlyDeleteInvitationController(
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const weddingId = req.auth?.weddingId;
+    const weddingId = getAuth(req)?.weddingId;
 
     if (!weddingId) {
         res.status(401).json({

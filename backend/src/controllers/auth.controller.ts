@@ -7,7 +7,7 @@ import type {
 import { loginSchema } from "../schemas/auth.schema.js";
 import { loginAdmin } from "../services/auth.service.js";
 import { prisma } from "../config/database.js";
-import { tr } from "zod/locales";
+import { getAuth } from "../types/auth.js";
 
 export async function loginController(
     req: Request,
@@ -53,7 +53,9 @@ export async function getCurrentAdminController(
     next: NextFunction
 ): Promise<void> {
     try {
-        if (!req.auth) {
+        const auth = getAuth(req);
+
+        if (!auth) {
             res.status(401).json({
                 success: false,
                 message: "No estas autenticado"
@@ -63,8 +65,8 @@ export async function getCurrentAdminController(
 
         const admin = await prisma.admin.findFirst({
             where: {
-                id: req.auth.adminId,
-                weddingId: req.auth.weddingId
+                id: auth.adminId,
+                weddingId: auth.weddingId
             },
             select: {
                 id: true,

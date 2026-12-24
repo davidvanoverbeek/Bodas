@@ -14,6 +14,8 @@ import {
     JWT_ISSUER
 } from "../config/jwt.js";
 
+import { setAuth } from "../types/auth.js";
+
 export async function authenticateAdmin(
     req: Request,
     res: Response,
@@ -84,10 +86,10 @@ export async function authenticateAdmin(
             return;
         }
 
-        req.auth = {
+        setAuth(req, {
             adminId: admin.id,
             weddingId: payload.weddingId
-        };
+        });
 
         next();
 

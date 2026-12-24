@@ -7,6 +7,7 @@ import type {
 import ExcelJS from "exceljs";
 
 import { getWeddingExportData } from "../services/export.service.js";
+import { getAuth } from "../types/auth.js";
 
 function getStatusLabel(status: string | undefined): string {
     switch (status) {
@@ -40,7 +41,7 @@ export async function exportInvitationsCsvController(
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const weddingId = req.auth?.weddingId;
+    const weddingId = getAuth(req)?.weddingId;
 
     if (!weddingId) {
         res.status(401).json({
@@ -140,7 +141,7 @@ export async function exportInvitationsExcelController(
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const weddingId = req.auth?.weddingId;
+    const weddingId = getAuth(req)?.weddingId;
 
     if (!weddingId) {
         res.status(401).json({

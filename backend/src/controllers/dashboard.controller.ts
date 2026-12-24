@@ -5,6 +5,7 @@ import type {
 } from "express";
 
 import { getDashboardStats } from "../services/dashboard.service.js";
+import { getAuth } from "../types/auth.js";
 
 export async function getDashboardStatsController(
     req: Request,
@@ -12,7 +13,7 @@ export async function getDashboardStatsController(
     next: NextFunction
 ): Promise<void> {
 
-    const weddingId = req.auth?.weddingId;
+    const weddingId = getAuth(req)?.weddingId;
 
     if (!weddingId) {
         res.status(401).json({
